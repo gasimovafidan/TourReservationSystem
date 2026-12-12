@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "TourReservationSystem.Domain/1.0.0": {
+        "runtime": {
+          "TourReservationSystem.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TourReservationSystem.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

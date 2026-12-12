@@ -1,11 +1,30 @@
 {
   "version": 4,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "TourReservationSystem.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/TourReservationSystem.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/TourReservationSystem.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "TourReservationSystem.Domain/1.0.0": {
+      "type": "project",
+      "path": "../TourReservationSystem.Domain/TourReservationSystem.Domain.csproj",
+      "msbuildProject": "../TourReservationSystem.Domain/TourReservationSystem.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "TourReservationSystem.Domain >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\ASUS\\.nuget\\packages\\": {},
@@ -39,7 +58,11 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\TourReservationSystem.Domain.csproj": {
+              "projectPath": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\TourReservationSystem.Domain.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

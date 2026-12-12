@@ -1,0 +1,13 @@
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\bin\Debug\net10.0\TourReservationSystem.Domain.deps.json
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\bin\Debug\net10.0\TourReservationSystem.Domain.dll
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\bin\Debug\net10.0\TourReservationSystem.Domain.pdb
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.sourcelink.json
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.dll
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\refint\TourReservationSystem.Domain.dll
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourReservationSystem.Domain.pdb
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\ref\TourReservationSystem.Domain.dll
+C:\Users\ASUS\Desktop\Tour-Reservation\TourReservationSystem.Domain\obj\Debug\net10.0\TourRese.BB72223A.Up2Date
