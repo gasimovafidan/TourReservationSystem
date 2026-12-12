@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../TourReservationSystem.Application/TourReservationSystem.Application.csproj" />
+  <Project Path="../TourReservationSystem.Domain/TourReservationSystem.Domain.csproj" />
+  <Project Path="../TourReservationSystem.Infrastructure/TourReservationSystem.Infrastructure.csproj" />
+  <Project Path="TourReservationSystem.csproj" />
+</Solution>
