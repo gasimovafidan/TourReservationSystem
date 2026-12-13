@@ -10,8 +10,8 @@ namespace TourReservationSystem.Infrastructure.Repos
 {
     public class BaseRepository<T>: IBaseRepository<T> where T: BaseEntity
     {
-        private readonly AppDbContext _context;
-        private readonly DbSet<T> _dbSet;
+        protected readonly AppDbContext _context;
+        protected readonly DbSet<T> _dbSet;
         public BaseRepository(AppDbContext context)
         {
             _context = context;

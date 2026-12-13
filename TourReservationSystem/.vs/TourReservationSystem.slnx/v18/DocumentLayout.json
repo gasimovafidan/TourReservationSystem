@@ -3,6 +3,9 @@
   "WorkspaceRootPath": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{8AC62921-E127-6D89-F7BF-530113511A43}|..\\TourReservationSystem.Infrastructure\\TourReservationSystem.Infrastructure.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.infrastructure\\repos\\tourrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{8AC62921-E127-6D89-F7BF-530113511A43}|..\\TourReservationSystem.Infrastructure\\TourReservationSystem.Infrastructure.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.infrastructure\\repos\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -55,12 +58,26 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "TourRepository.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
+              "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
+              "RelativeToolTip": "..\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAAAEQAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T19:22:36.632Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "BaseRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
               "RelativeToolTip": "..\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAiwCcAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAswA0AAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T21:17:27.45Z",
               "EditorCaption": "",
@@ -68,7 +85,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "20261212192309_InitialCreate.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Migrations\\20261212192309_InitialCreate.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Migrations\\20261212192309_InitialCreate.cs",
@@ -77,12 +94,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T19:23:09.629Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Data\\AppDbContext.cs",
@@ -95,7 +111,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "IUserRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Repositories\\IUserRepository.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Repositories\\IUserRepository.cs",
@@ -108,7 +124,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Booking.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\Entities\\Booking.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Domain\\Entities\\Booking.cs",
@@ -121,7 +137,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "IBookingRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Repositories\\IBookingRepository.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Repositories\\IBookingRepository.cs",
@@ -134,7 +150,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "ITourRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Repositories\\ITourRepository.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Repositories\\ITourRepository.cs",
@@ -147,7 +163,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "IBaseRepository.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Repositories\\IBaseRepository.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Repositories\\IBaseRepository.cs",
@@ -160,7 +176,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\Entities\\User.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Domain\\Entities\\User.cs",
@@ -173,7 +189,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "BookingStatus.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\Enums\\BookingStatus.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Domain\\Enums\\BookingStatus.cs",
@@ -186,7 +202,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Tour.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\Entities\\Tour.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Domain\\Entities\\Tour.cs",
@@ -199,7 +215,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "BaseEntity.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Domain\\Entities\\BaseEntity.cs",
               "RelativeDocumentMoniker": "..\\TourReservationSystem.Domain\\Entities\\BaseEntity.cs",
@@ -212,7 +228,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
