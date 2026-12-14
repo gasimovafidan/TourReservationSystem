@@ -17,7 +17,7 @@ namespace TourReservationSystem.Infrastructure.Repos
 
         public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool? sortAscending)
         {
-            IQueryable<Tour> query = _dbSet;
+            IQueryable<Tour> query = _dbSet.Where(t => !t.IsDeleted);
             if (destination != null)
             {
                 query= query.Where(q=> q.Destination.Contains(destination));
@@ -57,33 +57,35 @@ namespace TourReservationSystem.Infrastructure.Repos
 
         public int GetAvailableSeats(int tourId)
         {
-            var tour = _context.Tours.Find(tourId);
+            var tour = _dbSet.FirstOrDefault(t =>t.Id == tourId && !t.IsDeleted);
 
             if (tour == null)
+            {
                 throw new Exception("Tour not found.");
+            }
 
-            int reservedSeats = _context.Bookings
-                .Where(b => b.TourId == tourId && b.Status == BookingStatus.Active)
-                .Sum(b => b.SeatCount);
+            int reservedSeats = _context.Bookings.Where(b => b.TourId == tourId && b.Status == BookingStatus.Active && !b.IsDeleted).Sum(b => b.SeatCount);
 
             return tour.Capacity - reservedSeats;
         }
 
         public List<Tour> GetMostBookedTours(int topCount)
         {
-        
-            return _context.Tours.Include(t => t.Bookings)
-             .OrderByDescending(t => t.Bookings
-                    .Where(b => b.Status == BookingStatus.Active)
-                    .Sum(b => b.SeatCount))
+            return _context.Tours.Where(t => !t.IsDeleted).Include(t => t.Bookings).OrderByDescending(t => t.Bookings.Where(b => b.Status == BookingStatus.Active && !b.IsDeleted)
+                .Sum(b => b.SeatCount))
                 .Take(topCount)
                 .ToList();
         }
-        
+
 
         public List<Tour> SearchTours(string keyword)
         {
-            return _dbSet.Where(t=> t.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase) || t.Destination.Contains(keyword, StringComparison.OrdinalIgnoreCase)).ToList();
+            return _dbSet.Where(t => !t.IsDeleted && (t.Name.ToLower().Contains(keyword.ToLower()) ||t.Destination.ToLower().Contains(keyword.ToLower()))).ToList();
+        }
+
+        public bool TourExists(string name, DateTime startDate)
+        {
+            return _dbSet.Any(t=> !t.IsDeleted && t.Name.ToLower() == name.ToLower() && t.StartDate.Date== startDate.Date);
         }
     }
 }

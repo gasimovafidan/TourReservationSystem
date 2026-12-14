@@ -12,5 +12,7 @@ namespace TourReservationSystem.Application.Interfaces.Repositories
            bool? sortAscending );
         List<Tour> GetMostBookedTours(int topCount);
         int GetAvailableSeats(int tourId);
+
+        bool TourExists(string name, DateTime startDate);
     }
 }

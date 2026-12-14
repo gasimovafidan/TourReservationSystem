@@ -20,28 +20,39 @@ namespace TourReservationSystem.Infrastructure.Repos
 
         public void Add(T entity)
         {
+            ArgumentNullException.ThrowIfNull(entity);
             _dbSet.Add(entity);
             _context.SaveChanges();
         }
 
         public void Delete(T entity)
         {
-            _dbSet.Remove(entity);
+            ArgumentNullException.ThrowIfNull(entity);
+
+            if (entity.IsDeleted)
+                throw new InvalidOperationException("Entity is already deleted.");
+
+            entity.IsDeleted = true;
             _context.SaveChanges();
         }
 
         public List<T> GetAll()
         {
-            return _dbSet.ToList();
+            return _dbSet.Where(x=>!x.IsDeleted).ToList();
         }
 
         public T GetById(int id)
         {
-            return _dbSet.Find(id);
+            return _dbSet.FirstOrDefault(x => x.Id == id && !x.IsDeleted);
         }
 
         public void Update(T entity)
         {
+            ArgumentNullException.ThrowIfNull(entity);
+
+            if (entity.IsDeleted)
+                throw new InvalidOperationException("Deleted entity cannot be updated.");
+
             _dbSet.Update(entity);
             _context.SaveChanges();
         }
