@@ -14,5 +14,7 @@ namespace TourReservationSystem.Application.Interfaces.Repositories
         int GetAvailableSeats(int tourId);
 
         bool TourExists(string name, DateTime startDate);
+
+        bool TourExists(string name, DateTime startDate, int excludedTourId);
     }
 }

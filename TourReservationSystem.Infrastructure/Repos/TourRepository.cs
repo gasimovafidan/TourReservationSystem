@@ -87,5 +87,14 @@ namespace TourReservationSystem.Infrastructure.Repos
         {
             return _dbSet.Any(t=> !t.IsDeleted && t.Name.ToLower() == name.ToLower() && t.StartDate.Date== startDate.Date);
         }
+
+        public bool TourExists(string name, DateTime startDate, int excludedTourId)
+        {
+            return _dbSet.Any(t =>
+                !t.IsDeleted &&
+                t.Id != excludedTourId &&
+                t.Name.ToLower() == name.ToLower() &&
+                t.StartDate.Date == startDate.Date);
+        }
     }
 }
