@@ -7,7 +7,7 @@ namespace TourReservationSystem.Application.Interfaces.Repositories
 {
     public interface IUserRepository:IBaseRepository<User>
     {
-        User GetUserByEmail(string email);
-        bool EmailExist(string email);
+        User? GetUserByEmail(string email);
+        bool EmailExists(string email);
     }
 }

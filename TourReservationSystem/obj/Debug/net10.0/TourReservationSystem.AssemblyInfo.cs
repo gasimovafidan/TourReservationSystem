@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TourReservationSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8a6ecb54e92643e682144e45d26f1e0f2dfd83c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+31643598b8b868279af6e68e27f5140e6118d564")]
 [assembly: System.Reflection.AssemblyProductAttribute("TourReservationSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TourReservationSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
