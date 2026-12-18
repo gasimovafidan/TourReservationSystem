@@ -104,14 +104,72 @@ namespace TourReservationSystem.Controllers
             }
         }
 
-        public void DeleteTour(int id, bool confirmWithBookings)
+        public void DeleteTour()
         {
-            _tourService.DeleteTour(id, confirmWithBookings);
+            try
+            {
+                int id = InputHelper.ReadPositiveInt("Enter tour ID:");
+                var tour = _tourService.GetTourById(id);
+                Console.WriteLine($"Tour:{tour}");
+
+                bool confirm = InputHelper.ReadConfirmation("Delete this tour and cancel any active bookings?");
+
+                if (!confirm)
+                {
+                    Console.WriteLine("Deletion cancelled.");
+                    return;
+                }
+
+                _tourService.DeleteTour(id, true);
+
+                Console.WriteLine("Tour deleted successfully!");
+            }
+            catch (KeyNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Deletion failed.");
+            }
         }
 
-        public Tour GetTourById(int id)
+        public void GetTourById()
         {
-           return _tourService.GetTourById(id);
+            try
+            {
+                int id = InputHelper.ReadPositiveInt("Enter tour ID:");
+                var tour = _tourService.GetTourById(id);
+                DisplayTours(new List<Tour> { tour });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("An unexpected error occurred.");
+            }
         }
 
         public void GetAllTours()
@@ -149,19 +207,133 @@ namespace TourReservationSystem.Controllers
             }
         }
 
-        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool? sortAscending)
+        public void FilterTours()
         {
-            return _tourService.FilterTours(destination, minPrice, maxPrice, startDate, endDate, sortAscending);
+            try
+            {
+                Console.WriteLine("===FILTER TOURS===");
+                Console.WriteLine("Press Enter to skip a filter");
+                string? destination = InputHelper.ReadOptionalString("Destination:");
+                decimal? minPrice = InputHelper.ReadOptionalDecimal("Minimum price:");
+
+                decimal? maxPrice;
+                while (true)
+                {
+                    maxPrice = InputHelper.ReadOptionalDecimal("Maximum price: ");
+
+                    if (minPrice.HasValue && maxPrice.HasValue && minPrice.Value > maxPrice.Value)
+                    {
+                        Console.WriteLine("Maximum price cannot be less than minimum price!");
+                        continue;
+                    }
+                    break;
+                }
+
+                DateTime? startDate = InputHelper.ReadOptionalDate("Start date (dd.MM.yyyy): ");
+
+                DateTime? endDate;
+
+                while (true)
+                {
+                    endDate = InputHelper.ReadOptionalDate("End date (dd.MM.yyyy): ");
+
+                    if (startDate.HasValue && endDate.HasValue && startDate.Value.Date > endDate.Value.Date)
+                    {
+                        Console.WriteLine("End date cannot be earlier than start date!");
+                        continue;
+                    }
+                    break;
+                }
+
+                Console.WriteLine("Sort by price:");
+
+                bool? sortAscending = InputHelper.ReadSortOrder();
+
+                var tours = _tourService.FilterTours(destination, minPrice, maxPrice, startDate, endDate, sortAscending);
+
+                DisplayTours(tours);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("An unexpected error occurred.");
+            }
+        }
+            
+        
+
+        public void GetAvailableSeats()
+        {
+            try
+            {
+                int tourId = InputHelper.ReadPositiveInt("Enter tour ID: ");
+                int availableSeats = _tourService.GetAvailableSeats(tourId);
+                if (availableSeats == 0)
+                {
+                    Console.WriteLine("This tour is fully booked!");
+                    return;
+                }
+
+                if (availableSeats < 0)
+                {
+                    Console.WriteLine("Tour capacity data is inconsistent.");
+                    return;
+                }
+
+                Console.WriteLine($"Available seats: {availableSeats}");
+            }
+            catch (KeyNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("An unexpected error occurred.");
+            }
         }
 
-        public int GetAvailableSeats(int tourId)
+        public void GetMostBookedTours()
         {
-            return _tourService.GetAvailableSeats(tourId);
-        }
+            try
+            {
+                int topCount = InputHelper.ReadPositiveInt("How many top tours do you want to see? ");
+                var tours = _tourService.GetMostBookedTours(topCount);
 
-        public List<Tour> GetMostBookedTours(int topCount)
-        {
-            return _tourService.GetMostBookedTours(topCount);
+                if (tours.Count == 0)
+                {
+                    Console.WriteLine("No tours with active bookings found!");
+                    return;
+                }
+                Console.WriteLine("===MOST BOOKED TOURS===");
+                DisplayTours(tours);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("An unexpected error occurred.");
+            }
         }
 
 
