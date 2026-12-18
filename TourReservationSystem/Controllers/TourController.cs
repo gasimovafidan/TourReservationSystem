@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TourReservationSystem.Application.Interfaces.Services;
 using TourReservationSystem.Domain.Entities;
+using TourReservationSystem.Helpers;
 
 namespace TourReservationSystem.Controllers
 {
@@ -14,14 +15,93 @@ namespace TourReservationSystem.Controllers
             _tourService = tourService;
         }
 
-        public void CreateTour(Tour tour)
+        public void CreateTour()
         {
-            _tourService.CreateTour(tour);
+            try
+            {
+                Console.WriteLine("===CREATE TOUR===");
+                Tour tour = new Tour
+                {
+                    Name = InputHelper.ReadString("Tour name:"),
+                    Destination = InputHelper.ReadString("Destination: "),
+
+                    StartDate = InputHelper.ReadDate("Start date (dd.MM.yyyy): "),
+
+                    Price = InputHelper.ReadPositiveDecimal("Price: "),
+
+                    Capacity = InputHelper.ReadPositiveInt("Capacity: ")
+                };
+                _tourService.CreateTour(tour);
+                Console.WriteLine("Tour created successfully!");
+            }
+            catch(OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled!");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("An unexpected error occurred.");
+            }
         }
 
-        public void UpdateTour(Tour tour)
+        public void UpdateTour()
         {
-            _tourService.UpdateTour(tour);
+            try
+            {
+                Console.WriteLine("===UPDATE TOUR===");
+
+                int id = InputHelper.ReadPositiveInt("Enter tour ID:");
+
+                var existingTour = _tourService.GetTourById(id);
+
+                Console.WriteLine($"Current name: {existingTour.Name}");
+                Console.WriteLine($"Current price: {existingTour.Price:F2}");
+                Console.WriteLine($"Current capacity: {existingTour.Capacity}");
+
+                Tour updatedTour = new Tour
+                {
+                    Id = id,
+                    Name = InputHelper.ReadString("New tour name:"),
+                    Destination = InputHelper.ReadString("New destination: "),
+
+                    StartDate = InputHelper.ReadDate("New date (dd.MM.yyyy): "),
+
+                    Price = InputHelper.ReadPositiveDecimal("New price: "),
+
+                    Capacity = InputHelper.ReadPositiveInt("New capacity: ")
+                };
+
+                _tourService.UpdateTour(updatedTour);
+                Console.WriteLine("Tour updated successfully!");
+            }
+            catch (KeyNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Update failed.");
+            }
         }
 
         public void DeleteTour(int id, bool confirmWithBookings)
@@ -34,14 +114,39 @@ namespace TourReservationSystem.Controllers
            return _tourService.GetTourById(id);
         }
 
-        public List<Tour> GetAllTours()
+        public void GetAllTours()
         {
-            return _tourService.GetAllTours();
+            try
+            {
+                var tours = _tourService.GetAllTours();
+                DisplayTours(tours);
+            }
+            catch(Exception)
+            {
+                Console.WriteLine("Tours could not be loaded.");
+            }
         }
 
-        public List<Tour> SearchTours(string keyword)
+        public void SearchTours()
         {
-            return _tourService.SearchTours(keyword);
+            try
+            {
+                string keyword = InputHelper.ReadString("Enter tour name or destination: ");
+                var tours = _tourService.SearchTours(keyword);
+                DisplayTours(tours);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Search failed.");
+            }
         }
 
         public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool? sortAscending)
@@ -57,6 +162,31 @@ namespace TourReservationSystem.Controllers
         public List<Tour> GetMostBookedTours(int topCount)
         {
             return _tourService.GetMostBookedTours(topCount);
+        }
+
+
+
+
+        private void DisplayTours(List<Tour> tours)
+        {
+            if (tours.Count == 0)
+            {
+                Console.WriteLine("No tours found!");
+                return;
+            }
+
+            foreach (var tour in tours)
+            {
+                Console.WriteLine("----------------------------");
+                Console.WriteLine($"ID: {tour.Id}");
+                Console.WriteLine($"Name: {tour.Name}");
+                Console.WriteLine($"Destination: {tour.Destination}");
+                Console.WriteLine($"Date: {tour.StartDate:dd.MM.yyyy}");
+                Console.WriteLine($"Price: {tour.Price:F2} AZN");
+                Console.WriteLine($"Capacity: {tour.Capacity}");
+            }
+
+            Console.WriteLine("----------------------------");
         }
     }
 }
