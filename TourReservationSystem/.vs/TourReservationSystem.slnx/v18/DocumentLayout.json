@@ -3,53 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\menus\\authmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:menus\\authmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\menus\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:menus\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\menus\\bookingmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:menus\\bookingmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\menus\\tourmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:menus\\tourmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\helpers\\inputhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:helpers\\inputhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\enums\\bookingmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:enums\\bookingmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\controllers\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:controllers\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\enums\\tourmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:enums\\tourmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\enums\\mainmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:enums\\mainmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AC62921-E127-6D89-F7BF-530113511A43}|..\\TourReservationSystem.Infrastructure\\TourReservationSystem.Infrastructure.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.infrastructure\\repos\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\interfaces\\services\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\interfaces\\repositories\\itourrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\services\\tourservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AC62921-E127-6D89-F7BF-530113511A43}|..\\TourReservationSystem.Infrastructure\\TourReservationSystem.Infrastructure.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.infrastructure\\repos\\tourrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\interfaces\\services\\itourservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E607052E-FD5D-D280-8AE6-DD7E6295B7C0}|..\\TourReservationSystem.Application\\TourReservationSystem.Application.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.application\\interfaces\\services\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AC62921-E127-6D89-F7BF-530113511A43}|..\\TourReservationSystem.Infrastructure\\TourReservationSystem.Infrastructure.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.infrastructure\\repos\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AC62921-E127-6D89-F7BF-530113511A43}|..\\TourReservationSystem.Infrastructure\\TourReservationSystem.Infrastructure.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem.infrastructure\\repos\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|c:\\users\\asus\\desktop\\tour-reservation\\tourreservationsystem\\enums\\authmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8CE7C73-C118-1015-BAD1-275423D08B6D}|TourReservationSystem.csproj|solutionrelative:enums\\authmenuoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -64,200 +55,141 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Controllers\\UserController.cs",
-              "RelativeToolTip": "Controllers\\UserController.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAywDwAAAAbAAAAAAAAAA==",
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T17:39:27.966Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "BookingController.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Controllers\\BookingController.cs",
-              "RelativeDocumentMoniker": "Controllers\\BookingController.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Controllers\\BookingController.cs",
-              "RelativeToolTip": "Controllers\\BookingController.cs",
-              "ViewState": "AgIAAHYBAAAAAAAAAAAUwKsBAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T16:59:47.682Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TourController.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Controllers\\TourController.cs",
-              "RelativeDocumentMoniker": "Controllers\\TourController.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Controllers\\TourController.cs",
-              "RelativeToolTip": "Controllers\\TourController.cs",
-              "ViewState": "AgIAAK4AAAAAAAAAAAAiwNEAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T05:33:49.617Z",
+              "WhenOpened": "2026-12-18T20:16:40.498Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "AuthMenu.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\AuthMenu.cs",
+              "RelativeDocumentMoniker": "Menus\\AuthMenu.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\AuthMenu.cs",
+              "RelativeToolTip": "Menus\\AuthMenu.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAqwBoAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:15:11.925Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainMenu.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\MainMenu.cs",
+              "RelativeDocumentMoniker": "Menus\\MainMenu.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\MainMenu.cs",
+              "RelativeToolTip": "Menus\\MainMenu.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAqwBYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:13:33.757Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BookingMenu.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\BookingMenu.cs",
+              "RelativeDocumentMoniker": "Menus\\BookingMenu.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\BookingMenu.cs",
+              "RelativeToolTip": "Menus\\BookingMenu.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAiwE8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:10:18.643Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "InputHelper.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Helpers\\InputHelper.cs",
               "RelativeDocumentMoniker": "Helpers\\InputHelper.cs",
               "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Helpers\\InputHelper.cs",
               "RelativeToolTip": "Helpers\\InputHelper.cs",
-              "ViewState": "AgIAABgBAAAAAAAAAAAqwEUBAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAYwB0AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T05:26:38.098Z",
+              "WhenOpened": "2026-12-18T20:08:40.698Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MainMenuOption.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\MainMenuOption.cs",
+              "RelativeDocumentMoniker": "Enums\\MainMenuOption.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\MainMenuOption.cs",
+              "RelativeToolTip": "Enums\\MainMenuOption.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:06:04.882Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AuthMenuOption.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\AuthMenuOption.cs",
+              "RelativeDocumentMoniker": "Enums\\AuthMenuOption.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\AuthMenuOption.cs",
+              "RelativeToolTip": "Enums\\AuthMenuOption.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:05:53.661Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BookingMenuOption.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\BookingMenuOption.cs",
+              "RelativeDocumentMoniker": "Enums\\BookingMenuOption.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\BookingMenuOption.cs",
+              "RelativeToolTip": "Enums\\BookingMenuOption.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:05:46.683Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TourMenuOption.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\TourMenuOption.cs",
+              "RelativeDocumentMoniker": "Enums\\TourMenuOption.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Enums\\TourMenuOption.cs",
+              "RelativeToolTip": "Enums\\TourMenuOption.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T20:05:37.485Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "BookingService.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Services\\BookingService.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Services\\BookingService.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Services\\BookingService.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Services\\BookingService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJoAAAAJAAAAAAAAAA==",
+              "Title": "TourMenu.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\TourMenu.cs",
+              "RelativeDocumentMoniker": "Menus\\TourMenu.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem\\Menus\\TourMenu.cs",
+              "RelativeToolTip": "Menus\\TourMenu.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAB4AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T05:14:02.861Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "IBookingService.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Services\\IBookingService.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Services\\IBookingService.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Services\\IBookingService.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Interfaces\\Services\\IBookingService.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAswBEAAAA0AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T05:13:50.886Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ITourRepository.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Repositories\\ITourRepository.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Repositories\\ITourRepository.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Repositories\\ITourRepository.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Interfaces\\Repositories\\ITourRepository.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAgwBUAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T20:09:22.371Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "TourService.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Services\\TourService.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Services\\TourService.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Services\\TourService.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Services\\TourService.cs",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAuwG0AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T20:02:40.428Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ITourService.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Services\\ITourService.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Services\\ITourService.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Services\\ITourService.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Interfaces\\Services\\ITourService.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAADwvxcAAAA0AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T20:02:30.172Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Services\\UserService.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Services\\UserService.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Services\\UserService.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Services\\UserService.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAkwEQAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:54:54.3Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "IUserService.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Services\\IUserService.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Application\\Interfaces\\Services\\IUserService.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Application\\Interfaces\\Services\\IUserService.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Application\\Interfaces\\Services\\IUserService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:54:41.268Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\UserRepository.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Repos\\UserRepository.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\UserRepository.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Infrastructure\\Repos\\UserRepository.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwBsAAABEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:53:14.412Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "BookingRepository.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\BookingRepository.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Repos\\BookingRepository.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\BookingRepository.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Infrastructure\\Repos\\BookingRepository.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAiwFgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:28:18.069Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "TourRepository.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Infrastructure\\Repos\\TourRepository.cs",
-              "ViewState": "AgIAAKYAAAAAAAAAAAAqwLYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T10:32:33.254Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "BaseRepository.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
-              "RelativeDocumentMoniker": "..\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
-              "ToolTip": "C:\\Users\\ASUS\\Desktop\\Tour-Reservation\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
-              "RelativeToolTip": "..\\TourReservationSystem.Infrastructure\\Repos\\BaseRepository.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAQwC4AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T10:22:58.527Z",
+              "WhenOpened": "2026-12-18T20:00:15.989Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

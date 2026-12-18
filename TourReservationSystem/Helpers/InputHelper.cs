@@ -8,6 +8,26 @@ namespace TourReservationSystem.Helpers
 {
     public static class InputHelper
     {
+        public static T ReadMenuOption<T>() where T : struct, Enum
+        {
+            while (true)
+            {
+                Console.Write("Select an option: ");
+
+                string? input = Console.ReadLine();
+
+                if (input == null)
+                    throw new OperationCanceledException();
+
+                if (int.TryParse(input, out int choice) &&
+                    Enum.IsDefined(typeof(T), choice))
+                {
+                    return (T)Enum.ToObject(typeof(T), choice);
+                }
+
+                Console.WriteLine("Invalid selection! Try again.");
+            }
+        }
         public static string ReadString(string message)
         {
             while(true)
