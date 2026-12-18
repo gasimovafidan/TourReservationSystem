@@ -16,5 +16,8 @@ namespace TourReservationSystem.Application.Interfaces.Repositories
         bool TourExists(string name, DateTime startDate);
 
         bool TourExists(string name, DateTime startDate, int excludedTourId);
+
+
+        void DeleteWithBookings(Tour tour);
     }
 }

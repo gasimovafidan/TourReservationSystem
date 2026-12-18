@@ -21,39 +21,11 @@ namespace TourReservationSystem.Application.Services
 
         public void CreateTour(Tour tour)
         {
-            ArgumentNullException.ThrowIfNull(tour);
+            ValidateTour(tour);
 
-            if(string.IsNullOrWhiteSpace(tour.Name))
+            if (_tourRepository.TourExists(tour.Name, tour.StartDate))
             {
-                throw new Exception("Tour name cannot be empty!");
-            }
-
-            if (string.IsNullOrWhiteSpace(tour.Destination))
-            {
-                throw new Exception("Tour destination cannot be empty!");
-            }
-
-            if(tour.StartDate.Date< DateTime.Today)
-            {
-                throw new Exception("Tour date cannot be in the past!");
-            }
-
-            if (tour.Price <= 0)
-            {
-                throw new Exception("Tour price must be greater than zero!");
-            }
-
-            if(tour.Capacity <= 0)
-            {
-                throw new Exception("Capacity must be greater than zero!");
-            }
-            tour.Name=tour.Name.Trim();
-
-            tour.Destination=tour.Destination.Trim();
-
-            if(_tourRepository.TourExists(tour.Name, tour.StartDate))
-            {
-                throw new Exception("A tour with this name already exists on this day!");
+                throw new InvalidOperationException("A tour with this name already exists on this day!");
             }
 
             _tourRepository.Add(tour);
@@ -62,47 +34,79 @@ namespace TourReservationSystem.Application.Services
         public void DeleteTour(int id, bool confirmWithBookings)
         {
             if (id <= 0)
-            {
-                throw new Exception("Invalid tour ID!");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(id), "Invalid tour ID!");
 
             var tour = _tourRepository.GetById(id);
 
-            if(tour == null)
+            if (tour == null)
+                throw new KeyNotFoundException("Tour not found!");
+
+            bool hasActiveBookings = _bookingRepository
+                .GetBookingsByTour(id)
+                .Any(b => b.Status == BookingStatus.Active);
+
+            if (hasActiveBookings && !confirmWithBookings)
             {
-                throw new Exception("Tour not found!");
+                throw new InvalidOperationException(
+                    "Tour has active bookings. Deletion was cancelled!");
             }
 
-            var bookings= _bookingRepository.GetBookingsByTour(id);
-            if(bookings.Count>0 && !confirmWithBookings)
-            {
-                throw new Exception("Tour has bookings. Deletion was cancelled!");
-            }
-            _tourRepository.Delete(tour);
+            _tourRepository.DeleteWithBookings(tour);
         }
 
-        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool? sortAscending)
+        public List<Tour> FilterTours(
+    string? destination,
+    decimal? minPrice,
+    decimal? maxPrice,
+    DateTime? startDate,
+    DateTime? endDate,
+    bool? sortAscending)
         {
-            if(minPrice.HasValue && minPrice.Value < 0)
+            if (string.IsNullOrWhiteSpace(destination))
             {
-                throw new Exception("Minimum price cannot be negative!");
+                destination = null;
             }
-            if(maxPrice.HasValue && maxPrice.Value < 0)
+            else
             {
-                throw new Exception("Maximum price cannot be negative!");
-            }
-            if(minPrice.HasValue && maxPrice.HasValue && minPrice.Value > maxPrice.Value)
-            {
-                throw new Exception("Minimum price cannot be greater than maximum price!");
-            }
-            if (startDate.HasValue && endDate.HasValue && startDate.Value.Date > endDate.Value.Date)
-            {
-                throw new Exception("Start date cannot be later than end date!");
+                destination = destination.Trim();
+
+                if (destination.Length > 150)
+                    throw new ArgumentException(
+                        "Destination cannot exceed 150 characters!");
             }
 
-            destination = string.IsNullOrWhiteSpace(destination) ? null : destination.Trim();
+            if (minPrice.HasValue && minPrice.Value < 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(minPrice),
+                    "Minimum price cannot be negative!");
 
-            return _tourRepository.FilterTours(destination, minPrice, maxPrice, startDate, endDate, sortAscending);
+            if (maxPrice.HasValue && maxPrice.Value < 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(maxPrice),
+                    "Maximum price cannot be negative!");
+
+            if (minPrice.HasValue && maxPrice.HasValue &&
+                minPrice.Value > maxPrice.Value)
+            {
+                throw new ArgumentException(
+                    "Minimum price cannot exceed maximum price!");
+            }
+
+            if (startDate.HasValue && endDate.HasValue &&
+                startDate.Value.Date > endDate.Value.Date)
+            {
+                throw new ArgumentException(
+                    "Start date cannot be later than end date!");
+            }
+
+            return _tourRepository.FilterTours(
+                destination,
+                minPrice,
+                maxPrice,
+                startDate,
+                endDate,
+                sortAscending);
         }
 
         public List<Tour> GetAllTours()
@@ -113,12 +117,8 @@ namespace TourReservationSystem.Application.Services
         public int GetAvailableSeats(int tourId)
         {
             if (tourId <= 0)
-                throw new Exception("Invalid tour ID.");
-
-            var tour = _tourRepository.GetById(tourId);
-
-            if (tour == null)
-                throw new Exception("Tour not found.");
+                throw new ArgumentOutOfRangeException(
+                    nameof(tourId), "Invalid tour ID.");
 
             return _tourRepository.GetAvailableSeats(tourId);
         }
@@ -159,53 +159,35 @@ namespace TourReservationSystem.Application.Services
             ArgumentNullException.ThrowIfNull(tour);
 
             if (tour.Id <= 0)
-            {
-                throw new Exception("Invalid tour ID");
-            }
-            var existingTour= _tourRepository.GetById(tour.Id);
-            if(existingTour ==null)
-            {
-                throw new Exception("Tour not found");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(tour.Id), "Invalid tour ID!");
 
-            if (string.IsNullOrWhiteSpace(tour.Name))
-            {
-                throw new Exception("Tour name cannot be empty!");
-            }
+            var existingTour = _tourRepository.GetById(tour.Id);
 
-            if (string.IsNullOrWhiteSpace(tour.Destination))
-            {
-                throw new Exception("Tour destination cannot be empty!");
-            }
+            if (existingTour == null)
+                throw new KeyNotFoundException("Tour not found!");
 
-            if (tour.StartDate.Date < DateTime.Today)
+            if (existingTour.StartDate.Date < DateTime.Today)
+                throw new InvalidOperationException("Past tours cannot be updated!");
+
+            ValidateTour(tour);
+
+            if (_tourRepository.TourExists(
+                tour.Name, tour.StartDate, tour.Id))
             {
-                throw new Exception("Tour date cannot be in the past!");
+                throw new InvalidOperationException(
+                    "A tour with this name already exists on this date!");
             }
 
-            if (tour.Price <= 0)
-            {
-                throw new Exception("Tour price must be greater than zero!");
-            }
-
-            if (tour.Capacity <= 0)
-            {
-                throw new Exception("Capacity must be greater than zero!");
-            }
-
-            tour.Name= tour.Name.Trim();
-            tour.Destination= tour.Destination.Trim();
-
-            if(_tourRepository.TourExists(tour.Name, tour.StartDate, tour.Id))
-            {
-                throw new Exception("A tour with this name already exists on this date.");
-            }
-
-            var activeSeats = _bookingRepository.GetBookingsByTour(tour.Id).Where(b => b.Status == BookingStatus.Active).Sum(b => b.SeatCount);
+            int activeSeats = _bookingRepository
+    .GetBookingsByTour(tour.Id)
+    .Where(b => b.Status == BookingStatus.Active)
+    .Sum(b => b.SeatCount);
 
             if (tour.Capacity < activeSeats)
             {
-                throw new Exception("Capacity cannot be less than already booked seats!");
+                throw new InvalidOperationException(
+                    "Capacity cannot be less than already booked seats!");
             }
 
             existingTour.Name = tour.Name;
@@ -215,6 +197,62 @@ namespace TourReservationSystem.Application.Services
             existingTour.Capacity = tour.Capacity;
 
             _tourRepository.Update(existingTour);
+        }
+
+
+
+
+
+        private void ValidateTour(Tour tour)
+        {
+            ArgumentNullException.ThrowIfNull(tour);
+
+            if (string.IsNullOrWhiteSpace(tour.Name))
+                throw new ArgumentException(
+                    "Tour name cannot be empty!");
+
+            if (string.IsNullOrWhiteSpace(tour.Destination))
+                throw new ArgumentException(
+                    "Tour destination cannot be empty!");
+
+            tour.Name = tour.Name.Trim();
+            tour.Destination = tour.Destination.Trim();
+
+            if (tour.Name.Length > 100)
+                throw new ArgumentException(
+                    "Tour name cannot exceed 100 characters!");
+
+            if (tour.Destination.Length > 150)
+                throw new ArgumentException(
+                    "Destination cannot exceed 150 characters!");
+
+            if (!tour.Name.Any(char.IsLetter))
+                throw new ArgumentException(
+                    "Tour name must contain at least one letter!");
+
+            if (!tour.Destination.Any(char.IsLetter))
+                throw new ArgumentException(
+                    "Destination must contain at least one letter!");
+
+            if (tour.StartDate.Date < DateTime.Today)
+                throw new ArgumentException(
+                    "Tour date cannot be in the past!");
+
+            if (tour.Price <= 0)
+                throw new ArgumentException(
+                    "Tour price must be greater than zero!");
+
+            if (tour.Price > 9999999999999999.99m)
+                throw new ArgumentException(
+                    "Tour price is too large!");
+
+            if (tour.Price != decimal.Round(tour.Price, 2))
+                throw new ArgumentException(
+                    "Price can have at most 2 decimal places!");
+
+            if (tour.Capacity <= 0)
+                throw new ArgumentException(
+                    "Capacity must be greater than zero!");
         }
     }
 }

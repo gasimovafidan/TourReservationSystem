@@ -17,5 +17,16 @@ namespace TourReservationSystem.Infrastructure.Data
         {
             optionsBuilder.UseSqlServer("Server=(Localdb)\\MSSQLLocalDB;Database=TourReservationDb;Trusted_Connection=True;TrustServerCertificate=True;");
         }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Booking>()
+                .HasOne(b => b.Tour)
+                .WithMany(t => t.Bookings)
+                .HasForeignKey(b => b.TourId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
     }
 }

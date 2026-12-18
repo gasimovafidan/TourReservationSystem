@@ -131,7 +131,7 @@ namespace TourReservationSystem.Infrastructure.Migrations
                     b.HasOne("TourReservationSystem.Domain.Entities.Tour", "Tour")
                         .WithMany("Bookings")
                         .HasForeignKey("TourId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Tour");

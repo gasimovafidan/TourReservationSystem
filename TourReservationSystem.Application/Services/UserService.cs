@@ -17,20 +17,26 @@ namespace TourReservationSystem.Application.Services
         }
 
 
-        public void Register(string fullName, string email, string password, string confirmPassword)
+        public void Register(
+     string fullName,
+     string email,
+     string password,
+     string confirmPassword)
         {
-            ValidateFullName(fullName);
-            fullName = fullName.Trim();
+            fullName = ValidateFullName(fullName);
 
             email = ValidateEmail(email);
 
-            if (_userRepository.EmailExists(email))
-                throw new Exception("Email already exists!");
-
             ValidatePassword(password);
 
+            if (string.IsNullOrWhiteSpace(confirmPassword))
+                throw new ArgumentException("Confirm password cannot be empty!");
+
             if (password != confirmPassword)
-                throw new Exception("Passwords do not match!");
+                throw new ArgumentException("Passwords do not match!");
+
+            if (_userRepository.EmailExists(email))
+                throw new InvalidOperationException("Email already exists!");
 
             User user = new User
             {
@@ -49,7 +55,10 @@ namespace TourReservationSystem.Application.Services
                 string.IsNullOrWhiteSpace(password))
                 return false;
 
-            email = email.Trim().ToLower();
+            email = email.Trim().ToLowerInvariant();
+
+            if (email.Length > 254)
+                return false;
 
             User? user = _userRepository.GetUserByEmail(email);
 
@@ -58,56 +67,86 @@ namespace TourReservationSystem.Application.Services
 
             return VerifyPassword(password, user.PasswordHash);
         }
-
-        private void ValidateFullName(string fullName)
+        private string ValidateFullName(string fullName)
         {
             if (string.IsNullOrWhiteSpace(fullName))
-                throw new Exception("Full name cannot be empty!");
+                throw new ArgumentException("Full name cannot be empty!");
 
             string[] parts = fullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
             if (parts.Length < 2)
-                throw new Exception("Enter your first and last name!");
+                throw new ArgumentException("Enter your first and last name!");
 
-            foreach (char c in fullName)
+            foreach (string part in parts)
             {
-                if (!char.IsLetter(c) && c != ' ' && c != '-' && c != '\'')
-                    throw new Exception("Invalid characters in full name!");
+                if (!char.IsLetter(part[0]) ||
+                    !char.IsLetter(part[^1]))
+                    throw new ArgumentException("Name must start and end with a letter!");
+
+                for (int i = 0; i < part.Length; i++)
+                {
+                    char c = part[i];
+
+                    if (!char.IsLetter(c) && c != '-' && c != '\'')
+                        throw new ArgumentException("Invalid characters in full name!");
+
+                    if (i > 0 &&
+                        !char.IsLetter(c) &&
+                        !char.IsLetter(part[i - 1]))
+                        throw new ArgumentException("Invalid consecutive special characters!");
+                }
             }
+
+            fullName = string.Join(" ", parts);
+
+            if (fullName.Length > 100)
+                throw new ArgumentException("Full name cannot exceed 100 characters!");
+
+            return fullName;
         }
 
         private string ValidateEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
-                throw new Exception("Email cannot be empty!");
+                throw new ArgumentException("Email cannot be empty!");
 
             email = email.Trim();
 
-            if (!email.Contains('@') || !email.Contains('.'))
-                throw new Exception("Invalid email!");
+            if (email.Any(char.IsWhiteSpace))
+                throw new ArgumentException("Email cannot contain spaces!");
 
-            return email.ToLower();
+            if (!email.Contains('@') || !email.Contains('.'))
+                throw new ArgumentException("Invalid email!");
+
+            if (email.Length > 254)
+                throw new ArgumentException("Email is too long!");
+
+            return email.ToLowerInvariant();
         }
 
         private void ValidatePassword(string password)
         {
             if (string.IsNullOrWhiteSpace(password))
-                throw new Exception("Password cannot be empty!");
+                throw new ArgumentException("Password cannot be empty!");
 
             if (password.Length < 8)
-                throw new Exception("Password must contain at least 8 characters!");
+                throw new ArgumentException("Password must contain at least 8 characters!");
+
+            if (password.Length > 128)
+                throw new ArgumentException("Password cannot exceed 128 characters!");
 
             if (!password.Any(char.IsUpper))
-                throw new Exception("Password must contain uppercase letter!");
+                throw new ArgumentException("Password must contain an uppercase letter!");
 
             if (!password.Any(char.IsLower))
-                throw new Exception("Password must contain lowercase letter!");
+                throw new ArgumentException("Password must contain a lowercase letter!");
 
             if (!password.Any(char.IsDigit))
-                throw new Exception("Password must contain a digit!");
+                throw new ArgumentException("Password must contain a digit!");
 
-            if (!password.Any(c => !char.IsLetterOrDigit(c)))
-                throw new Exception("Password must contain special character!");
+            if (!password.Any(c =>
+                char.IsPunctuation(c) || char.IsSymbol(c)))
+                throw new ArgumentException("Password must contain a special character!");
         }
 
         private string HashPassword(string password)
@@ -128,20 +167,37 @@ namespace TourReservationSystem.Application.Services
 
         private bool VerifyPassword(string password, string storedPassword)
         {
+            if (string.IsNullOrWhiteSpace(storedPassword))
+                return false;
+
             string[] parts = storedPassword.Split('.');
 
-            byte[] salt = Convert.FromBase64String(parts[0]);
-            byte[] oldHash = Convert.FromBase64String(parts[1]);
+            if (parts.Length != 2)
+                return false;
 
-            byte[] newHash = Rfc2898DeriveBytes.Pbkdf2(
-                password,
-                salt,
-                100000,
-                HashAlgorithmName.SHA256,
-                32
-            );
+            try
+            {
+                byte[] salt = Convert.FromBase64String(parts[0]);
+                byte[] oldHash = Convert.FromBase64String(parts[1]);
 
-            return CryptographicOperations.FixedTimeEquals(oldHash, newHash);
+                if (salt.Length != 16 || oldHash.Length != 32)
+                    return false;
+
+                byte[] newHash = Rfc2898DeriveBytes.Pbkdf2(
+                    password,
+                    salt,
+                    100000,
+                    HashAlgorithmName.SHA256,
+                    32
+                );
+
+                return CryptographicOperations.FixedTimeEquals(
+                    oldHash, newHash);
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
         }
     }
 }

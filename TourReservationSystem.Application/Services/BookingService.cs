@@ -22,113 +22,98 @@ namespace TourReservationSystem.Application.Services
         public void CancelBooking(int bookingId)
         {
             if (bookingId <= 0)
-            {
-                throw new Exception("Invalid booking ID!");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(bookingId), "Invalid booking ID!");
 
-            var booking = _bookingRepository.GetById(bookingId);
-
-            if (booking == null)
-            {
-                throw new Exception("Booking not found!");
-            }
-
-
-            if (booking.Status == BookingStatus.Cancelled)
-            {
-                throw new Exception("Booking is already cancelled!");
-            }
-
-
-            booking.Status = BookingStatus.Cancelled;
-
-            _bookingRepository.Update(booking);
+            _bookingRepository.CancelBooking(bookingId);
         }
 
         public void CreateBooking(Booking booking)
         {
             ArgumentNullException.ThrowIfNull(booking);
 
-            if (string.IsNullOrWhiteSpace(booking.CustomerName))
-            {
-                throw new Exception("Customer name cannot be empty!");
-            }
-            booking.CustomerName= booking.CustomerName.Trim();
+            booking.CustomerName =
+                ValidateCustomerName(booking.CustomerName);
 
             if (booking.TourId <= 0)
-            {
-                throw new Exception("Invalid Tour ID!");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(booking.TourId), "Invalid tour ID!");
+
+            if (booking.SeatCount <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(booking.SeatCount),
+                    "Seat count must be greater than zero!");
 
             var tour = _tourRepository.GetById(booking.TourId);
 
             if (tour == null)
-            {
-                throw new Exception("Tour not found!");
-            }
+                throw new KeyNotFoundException("Tour not found!");
 
             if (tour.StartDate.Date < DateTime.Today)
-                throw new Exception("Cannot book a tour that has already passed!");
+                throw new InvalidOperationException(
+                    "Cannot book a past tour!");
 
-            if (booking.SeatCount <= 0)
-            {
-                throw new Exception("Seat count must be greater than zero!");
-            }
+            int availableSeats =
+                _tourRepository.GetAvailableSeats(tour.Id);
 
-            int availableSeats= _tourRepository.GetAvailableSeats(tour.Id);
+            if (availableSeats <= 0)
+                throw new InvalidOperationException(
+                    "There are no available seats for this tour!");
 
             if (booking.SeatCount > availableSeats)
-            {
-                throw new Exception("Not enough available seats!");
-            }
+                throw new InvalidOperationException(
+                    $"Only {availableSeats} seats are available!");
 
             booking.Status = BookingStatus.Active;
             booking.IsDeleted = false;
             booking.PriceAtBooking = tour.Price;
+
             _bookingRepository.Add(booking);
         }
 
         public void DeleteBooking(int id)
         {
-            if (id <= 0)
-            {
-                throw new Exception("Invalid booking ID!");
-            }
-
-            var booking = _bookingRepository.GetById(id);
-
-            if (booking == null)
-            {
-                throw new Exception("Booking not found!");
-            }
+            var booking = GetBookingById(id);
 
             _bookingRepository.Delete(booking);
         }
 
-        public List<Booking> FilterBookings(BookingStatus? bookingStatus, DateTime? startDate, DateTime? endDate, bool? sortAscending)
+        public List<Booking> FilterBookings(
+    BookingStatus? bookingStatus,
+    DateTime? startDate,
+    DateTime? endDate,
+    bool? sortAscending)
         {
-            if(startDate.HasValue && endDate.HasValue)
+            if (startDate.HasValue && endDate.HasValue &&
+                startDate.Value.Date > endDate.Value.Date)
             {
-                if(startDate.Value.Date > endDate.Value.Date)
-                {
-                    throw new Exception("Start date cannot be later than end date!");
-                }
+                throw new ArgumentException(
+                    "Start date cannot be later than end date!");
             }
 
-            if (bookingStatus.HasValue)
+            if (bookingStatus.HasValue &&
+                !Enum.IsDefined(typeof(BookingStatus), bookingStatus.Value))
             {
-                if (bookingStatus != BookingStatus.Active && bookingStatus != BookingStatus.Cancelled)
-                {
-                    throw new Exception("Invalid booking status!");
-                }
+                throw new ArgumentException(
+                    "Invalid booking status!");
             }
 
-            return _bookingRepository.FilterBookings(bookingStatus, startDate, endDate, sortAscending);
+            return _bookingRepository.FilterBookings(
+                bookingStatus,
+                startDate,
+                endDate,
+                sortAscending);
         }
+
+        //public List<Booking> GetAllBookings()
+        //{
+        //    return _bookingRepository.GetAll();
+        //}
 
         public List<Booking> GetAllBookings()
         {
-            return _bookingRepository.GetAll();
+            return _bookingRepository.FilterBookings(
+                null, null, null, null);
         }
 
         public Booking GetBookingById(int id)
@@ -147,21 +132,26 @@ namespace TourReservationSystem.Application.Services
 
         public List<Booking> GetBookingsByTour(int tourId)
         {
-            if(tourId <= 0)
-            {
-                throw new Exception("Invalid Tour ID");
-            }
+            if (tourId <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(tourId), "Invalid tour ID!");
+
+            var tour = _tourRepository.GetById(tourId);
+
+            if (tour == null)
+                throw new KeyNotFoundException("Tour not found!");
+
             return _bookingRepository.GetBookingsByTour(tourId);
         }
 
         public List<Booking> SearchBookings(string customerName)
         {
             if (string.IsNullOrWhiteSpace(customerName))
-            {
-                throw new Exception("Customer name cannot be empty!");
-            }
-            customerName = customerName.Trim();
-            return _bookingRepository.SearchBookings(customerName);
+                throw new ArgumentException(
+                    "Customer name cannot be empty!");
+
+            return _bookingRepository.SearchBookings(
+                customerName.Trim());
         }
 
         public void UpdateBooking(Booking booking)
@@ -169,45 +159,98 @@ namespace TourReservationSystem.Application.Services
             ArgumentNullException.ThrowIfNull(booking);
 
             if (booking.Id <= 0)
-            {
-                throw new Exception("Invalid booking ID!");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(booking.Id), "Invalid booking ID!");
 
-            var existingBooking= _bookingRepository.GetById(booking.Id);
-            if (existingBooking == null)
-            {
-                throw new Exception("Booking not found!");
-            }
-            if(existingBooking.Status== BookingStatus.Cancelled)
-            {
-                throw new Exception("Cancelled booking cannot be updated!");
-            }
-
-            if (string.IsNullOrWhiteSpace(booking.CustomerName))
-            {
-                throw new Exception("Customer name cannot be empty!");
-            }
+            string customerName =
+                ValidateCustomerName(booking.CustomerName);
 
             if (booking.SeatCount <= 0)
-            {
-                throw new Exception("Seat count must be greater than zero!");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(booking.SeatCount),
+                    "Seat count must be greater than zero!");
 
-            booking.CustomerName = booking.CustomerName.Trim();
+            var existingBooking =
+                _bookingRepository.GetById(booking.Id);
 
-            int availableSeats = _tourRepository.GetAvailableSeats(existingBooking.TourId);
+            if (existingBooking == null)
+                throw new KeyNotFoundException("Booking not found!");
 
-            int availableSeatsForUpdate = availableSeats + existingBooking.SeatCount;
+            if (existingBooking.Status == BookingStatus.Cancelled)
+                throw new InvalidOperationException(
+                    "Cancelled booking cannot be updated!");
+
+            var tour = _tourRepository.GetById(existingBooking.TourId);
+
+            if (tour == null)
+                throw new KeyNotFoundException("Tour not found!");
+
+            if (tour.StartDate.Date < DateTime.Today)
+                throw new InvalidOperationException(
+                    "Cannot update a booking for a past tour!");
+
+            int availableSeats =
+                _tourRepository.GetAvailableSeats(existingBooking.TourId);
+
+            int availableSeatsForUpdate =
+                availableSeats + existingBooking.SeatCount;
 
             if (booking.SeatCount > availableSeatsForUpdate)
-            {
-                throw new Exception("Not enough available seats!");
-            }
+                throw new InvalidOperationException(
+                    $"Maximum allowed seat count is {availableSeatsForUpdate}!");
 
-            existingBooking.CustomerName = booking.CustomerName;
+            existingBooking.CustomerName = customerName;
             existingBooking.SeatCount = booking.SeatCount;
 
             _bookingRepository.Update(existingBooking);
+        }
+
+
+
+
+        private string ValidateCustomerName(string customerName)
+        {
+            if (string.IsNullOrWhiteSpace(customerName))
+                throw new ArgumentException(
+                    "Customer name cannot be empty!");
+
+            string[] parts = customerName.Trim()
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            customerName = string.Join(" ", parts);
+
+            if (customerName.Length > 100)
+                throw new ArgumentException(
+                    "Customer name cannot exceed 100 characters!");
+
+            foreach (string part in parts)
+            {
+                if (!char.IsLetter(part[0]) ||
+                    !char.IsLetter(part[^1]))
+                {
+                    throw new ArgumentException(
+                        "Name must start and end with a letter!");
+                }
+
+                for (int i = 0; i < part.Length; i++)
+                {
+                    char c = part[i];
+
+                    if (!char.IsLetter(c) && c != '-' && c != '\'')
+                        throw new ArgumentException(
+                            "Invalid characters in customer name!");
+
+                    if (i > 0 &&
+                        !char.IsLetter(c) &&
+                        !char.IsLetter(part[i - 1]))
+                    {
+                        throw new ArgumentException(
+                            "Invalid consecutive special characters!");
+                    }
+                }
+            }
+
+            return customerName;
         }
     }
 }

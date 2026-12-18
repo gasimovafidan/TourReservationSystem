@@ -18,13 +18,16 @@ namespace TourReservationSystem.Infrastructure.Repos
         public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool? sortAscending)
         {
             IQueryable<Tour> query = _dbSet.Where(t => !t.IsDeleted);
-            if (destination != null)
+
+            if (!string.IsNullOrWhiteSpace(destination))
             {
-                query= query.Where(q=> q.Destination.Contains(destination));
+                destination = destination.Trim();
+                query = query.Where(t => t.Destination.Contains(destination));
             }
-            if(minPrice.HasValue)
+
+            if (minPrice.HasValue)
             {
-                query = query.Where(q => q.Price >= minPrice.Value);
+                query = query.Where(t => t.Price >= minPrice.Value);
             }
 
             if (maxPrice.HasValue)
@@ -32,24 +35,27 @@ namespace TourReservationSystem.Infrastructure.Repos
                 query = query.Where(t => t.Price <= maxPrice.Value);
             }
 
-
             if (startDate.HasValue)
             {
-                query = query.Where(t => t.StartDate >= startDate.Value);
+                query = query.Where(t =>
+                    t.StartDate >= startDate.Value.Date);
             }
 
             if (endDate.HasValue)
             {
-                query = query.Where(t => t.StartDate <= endDate.Value);
+                query = query.Where(t =>
+                    t.StartDate.Date <= endDate.Value.Date);
             }
 
             if (sortAscending == true)
             {
-                query = query.OrderBy(t => t.Price);
+                query = query.OrderBy(t => t.Price)
+                             .ThenBy(t => t.Id);
             }
             else if (sortAscending == false)
             {
-                query = query.OrderByDescending(t => t.Price);
+                query = query.OrderByDescending(t => t.Price)
+                             .ThenBy(t => t.Id);
             }
 
             return query.ToList();
@@ -57,22 +63,42 @@ namespace TourReservationSystem.Infrastructure.Repos
 
         public int GetAvailableSeats(int tourId)
         {
-            var tour = _dbSet.FirstOrDefault(t =>t.Id == tourId && !t.IsDeleted);
+            var availableSeats = _dbSet
+                .Where(t => t.Id == tourId && !t.IsDeleted)
+                .Select(t => (int?)(t.Capacity - t.Bookings
+                    .Where(b => b.Status == BookingStatus.Active
+                             && !b.IsDeleted)
+                    .Sum(b => b.SeatCount)))
+                .FirstOrDefault();
 
-            if (tour == null)
+            if (availableSeats == null)
             {
-                throw new Exception("Tour not found.");
+                throw new KeyNotFoundException("Tour not found.");
             }
 
-            int reservedSeats = _context.Bookings.Where(b => b.TourId == tourId && b.Status == BookingStatus.Active && !b.IsDeleted).Sum(b => b.SeatCount);
-
-            return tour.Capacity - reservedSeats;
+            return availableSeats.Value;
         }
 
         public List<Tour> GetMostBookedTours(int topCount)
         {
-            return _context.Tours.Where(t => !t.IsDeleted).Include(t => t.Bookings).OrderByDescending(t => t.Bookings.Where(b => b.Status == BookingStatus.Active && !b.IsDeleted)
-                .Sum(b => b.SeatCount))
+            if (topCount <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(topCount),
+                    "Top count must be greater than zero.");
+            }
+
+            return _dbSet
+                .AsNoTracking()
+                .Where(t => !t.IsDeleted &&
+                    t.Bookings.Any(b =>
+                        b.Status == BookingStatus.Active &&
+                        !b.IsDeleted))
+                .OrderByDescending(t => t.Bookings
+                    .Where(b => b.Status == BookingStatus.Active
+                             && !b.IsDeleted)
+                    .Sum(b => b.SeatCount))
+                .ThenBy(t => t.Id)
                 .Take(topCount)
                 .ToList();
         }
@@ -80,21 +106,82 @@ namespace TourReservationSystem.Infrastructure.Repos
 
         public List<Tour> SearchTours(string keyword)
         {
-            return _dbSet.Where(t => !t.IsDeleted && (t.Name.ToLower().Contains(keyword.ToLower()) ||t.Destination.ToLower().Contains(keyword.ToLower()))).ToList();
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                throw new ArgumentException(
+                    "Keyword cannot be empty.",
+                    nameof(keyword));
+            }
+
+            keyword = keyword.Trim();
+
+            return _dbSet
+                .AsNoTracking()
+                .Where(t => !t.IsDeleted &&
+                    (t.Name.Contains(keyword) ||
+                     t.Destination.Contains(keyword)))
+                .ToList();
         }
 
         public bool TourExists(string name, DateTime startDate)
         {
-            return _dbSet.Any(t=> !t.IsDeleted && t.Name.ToLower() == name.ToLower() && t.StartDate.Date== startDate.Date);
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException(
+                    "Tour name cannot be empty.",
+                    nameof(name));
+            }
+
+            name = name.Trim();
+
+            return _dbSet.Any(t =>
+                !t.IsDeleted &&
+                t.Name == name &&
+                t.StartDate.Date == startDate.Date);
         }
 
-        public bool TourExists(string name, DateTime startDate, int excludedTourId)
+        public bool TourExists(
+            string name,
+            DateTime startDate,
+            int excludedTourId)
         {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException(
+                    "Tour name cannot be empty.",
+                    nameof(name));
+            }
+
+            name = name.Trim();
+
             return _dbSet.Any(t =>
                 !t.IsDeleted &&
                 t.Id != excludedTourId &&
-                t.Name.ToLower() == name.ToLower() &&
+                t.Name == name &&
                 t.StartDate.Date == startDate.Date);
+        }
+
+
+
+
+        public void DeleteWithBookings(Tour tour)
+        {
+            ArgumentNullException.ThrowIfNull(tour);
+
+            var activeBookings = _context.Bookings
+                .Where(b => b.TourId == tour.Id &&
+                            !b.IsDeleted &&
+                            b.Status == BookingStatus.Active)
+                .ToList();
+
+            foreach (var booking in activeBookings)
+            {
+                booking.Status = BookingStatus.Cancelled;
+            }
+
+            tour.IsDeleted = true;
+
+            _context.SaveChanges();
         }
     }
 }
