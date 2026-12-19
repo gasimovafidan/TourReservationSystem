@@ -39,6 +39,15 @@ namespace TourReservationSystem.Infrastructure.Data
             modelBuilder.Entity<BookingPriceDetail>()
                 .Property(p => p.UnitPrice)
                 .HasPrecision(18, 2);
+
+            modelBuilder.Entity<User>()
+    .Property(u => u.Email)
+    .IsRequired()
+    .HasMaxLength(254);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
         }
     }
 }

@@ -129,12 +129,13 @@ namespace TourReservationSystem.Application.Services
         public Tour GetTourById(int id)
         {
             if (id <= 0)
-                throw new Exception("Invalid tour ID.");
+                throw new ArgumentOutOfRangeException(
+                    nameof(id), "Invalid tour ID.");
 
             var tour = _tourRepository.GetById(id);
 
             if (tour == null)
-                throw new Exception("Tour not found.");
+                throw new KeyNotFoundException("Tour not found.");
 
             return tour;
         }

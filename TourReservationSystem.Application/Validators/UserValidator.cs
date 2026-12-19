@@ -70,17 +70,81 @@ namespace TourReservationSystem.Application.Validators
 
             email = email.Trim();
 
+            if (email.Length > 254)
+                throw new ArgumentException(
+                    "Email is too long!");
+
             if (email.Any(char.IsWhiteSpace))
                 throw new ArgumentException(
                     "Email cannot contain spaces!");
 
-            if (!email.Contains('@') || !email.Contains('.'))
+            if (email.Count(c => c == '@') != 1)
                 throw new ArgumentException(
-                    "Invalid email!");
+                    "Email must contain exactly one @ symbol!");
 
-            if (email.Length > 254)
+            string[] parts = email.Split('@');
+
+            string username = parts[0];
+            string domain = parts[1];
+
+            if (username.Length == 0 || domain.Length == 0)
                 throw new ArgumentException(
-                    "Email is too long!");
+                    "Invalid email format!");
+
+            if (username.Length > 64)
+                throw new ArgumentException(
+                    "Email username is too long!");
+
+            if (username.StartsWith('.') ||
+                username.EndsWith('.') ||
+                username.Contains(".."))
+            {
+                throw new ArgumentException(
+                    "Invalid email username!");
+            }
+
+            if (!username.All(c =>
+                char.IsLetterOrDigit(c) ||
+                c == '.' ||
+                c == '_' ||
+                c == '-' ||
+                c == '+'))
+            {
+                throw new ArgumentException(
+                    "Invalid characters in email!");
+            }
+
+            if (!domain.Contains('.') ||
+                domain.StartsWith('.') ||
+                domain.EndsWith('.') ||
+                domain.Contains(".."))
+            {
+                throw new ArgumentException(
+                    "Invalid email domain!");
+            }
+
+            string[] domainParts = domain.Split('.');
+
+            foreach (string part in domainParts)
+            {
+                if (part.Length == 0 || part.Length > 63)
+                    throw new ArgumentException(
+                        "Invalid email domain!");
+
+                if (part.StartsWith('-') || part.EndsWith('-'))
+                    throw new ArgumentException(
+                        "Invalid email domain!");
+
+                if (!part.All(c => char.IsLetterOrDigit(c) || c == '-'))
+                    throw new ArgumentException(
+                        "Invalid characters in email domain!");
+            }
+
+            string extension = domainParts[^1];
+
+            if (extension.Length < 2 || !extension.All(char.IsLetter))
+                throw new ArgumentException(
+                    "Invalid email extension!");
 
             return email.ToLowerInvariant();
         }

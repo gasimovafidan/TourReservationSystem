@@ -11,6 +11,6 @@ namespace TourReservationSystem.Application.Interfaces.Repositories
         void Delete(T entity);
         void Update(T entity);
         List<T> GetAll();
-        T GetById(int id);
+        T? GetById(int id);
     }
 }
