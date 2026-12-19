@@ -5,6 +5,7 @@ using TourReservationSystem.Application.Interfaces.Services;
 using TourReservationSystem.Domain.Entities;
 using TourReservationSystem.Domain.Enums;
 using TourReservationSystem.Helpers;
+using TourReservationSystem.Application.Helpers;
 
 namespace TourReservationSystem.Controllers
 {
@@ -12,17 +13,19 @@ namespace TourReservationSystem.Controllers
     {
         private readonly IBookingService _bookingService;
         private readonly ITourService _tourService;
-        public BookingController(IBookingService bookingService, ITourService tourService)
+        private readonly IUserService _userService;
+        public BookingController(IBookingService bookingService, ITourService tourService, IUserService userService )
         {
             _bookingService = bookingService;
             _tourService = tourService;
+            _userService = userService;
         }
 
         public void CreateBooking()
         {
             try
             {
-                Console.WriteLine("===CREATE BOOKING");
+                Console.WriteLine("===CREATE BOOKING===");
                 var tours = _tourService.GetAllTours().Where(t => t.StartDate.Date >= DateTime.Today).ToList();
 
                 if (tours.Count == 0)
@@ -40,45 +43,41 @@ namespace TourReservationSystem.Controllers
                         $"Price: {item.Price:F2} AZN");
                 }
 
-                int tourId = InputHelper.ReadPositiveInt("Enter tour ID: ");
+                
 
-                var tour = _tourService.GetTourById(tourId);
+                Tour tour;
+                int availableSeats;
 
-                if (tour.StartDate.Date < DateTime.Today)
+                while (true)
                 {
-                    Console.WriteLine("Cannot book a past tour!");
-                    return;
-                }
+                    tour = ReadExistingTour();
 
-                int availableSeats =
-                    _tourService.GetAvailableSeats(tourId);
+                    if (tour.StartDate.Date < DateTime.Today)
+                    {
+                        Console.WriteLine("Cannot book a past tour!");
+                        continue;
+                    }
 
-                if (availableSeats <= 0)
-                {
-                    Console.WriteLine("No available seats!");
-                    return;
+                    availableSeats = _tourService.GetAvailableSeats(tour.Id);
+
+                    if (availableSeats <= 0)
+                    {
+                        Console.WriteLine("This tour is fully booked!");
+                        continue;
+                    }
+
+                    break;
                 }
 
                 Console.WriteLine($"Tour: {tour.Name}");
                 Console.WriteLine($"Price per seat: {tour.Price:F2} AZN");
                 Console.WriteLine($"Available seats: {availableSeats}");
 
-                string customerName = InputHelper.ReadString("Customer name: ");
+                string customerName = ReadBookingCustomerName();
 
-                int seatCount;
+                int seatCount = InputHelper.ReadSeatCount("Seat count: ", availableSeats);
 
-                while (true)
-                {
-                    seatCount = InputHelper.ReadPositiveInt("Seat count: ");
-
-                    if (seatCount > availableSeats)
-                    {
-                        Console.WriteLine($"Only {availableSeats} seats are available!");
-                        continue;
-                    }
-
-                    break;
-                }
+                
 
                 decimal totalPrice = tour.Price * seatCount;
 
@@ -99,7 +98,7 @@ namespace TourReservationSystem.Controllers
                 Booking booking = new Booking
                 {
                     CustomerName = customerName,
-                    TourId = tourId,
+                    TourId = tour.Id,
                     SeatCount = seatCount
                 };
 
@@ -134,66 +133,96 @@ namespace TourReservationSystem.Controllers
         {
             try
             {
-                Console.WriteLine("===UPDATE BOOKING===");
-                int id = InputHelper.ReadPositiveInt("Enter booking ID:");
-                var existingBooking = _bookingService.GetBookingById(id);
-                if (existingBooking.Status == BookingStatus.Cancelled)
+                Console.WriteLine("=== UPDATE BOOKING ===");
+
+                var bookings = _bookingService.GetAllBookings();
+
+                if (bookings.Count == 0)
                 {
-                    Console.WriteLine("Cancelled booking cannot be updated!");
+                    Console.WriteLine("No bookings found!");
                     return;
                 }
 
+                DisplayBookings(bookings);
 
-                var tour = _tourService.GetTourById(existingBooking.TourId);
+                var existingBooking = ReadExistingBooking();
+
+                if (existingBooking.Status == BookingStatus.Cancelled)
+                {
+                    Console.WriteLine(
+                        "Cancelled booking cannot be updated!");
+                    return;
+                }
+
+                var tour = _tourService.GetTourById(
+                    existingBooking.TourId);
 
                 if (tour.StartDate.Date < DateTime.Today)
                 {
-                    Console.WriteLine("Cannot update a booking for a past tour!");
+                    Console.WriteLine(
+                        "Cannot update a booking for a past tour!");
                     return;
                 }
 
-                DisplayBooking(existingBooking);
+                int availableSeats =
+                    _tourService.GetAvailableSeats(
+                        existingBooking.TourId);
 
-                int availableSeats = _tourService.GetAvailableSeats(existingBooking.TourId);
+                int maxSeats =
+                    availableSeats + existingBooking.SeatCount;
 
-                int maxSeats = availableSeats + existingBooking.SeatCount;
+                Console.WriteLine("Press Enter to keep the current value.");
 
-                if (maxSeats <= 0)
-                {
-                    Console.WriteLine("No seats available for update!");
-                    return;
-                }
+                Console.WriteLine($"Total capacity: {tour.Capacity}");
 
-                Console.WriteLine($"Maximum seat count: {maxSeats}");
+                Console.WriteLine(
+                    $"Current booking seats: {existingBooking.SeatCount}");
 
-                string customerName = InputHelper.ReadString("New customer name: ");
+                Console.WriteLine(
+                    $"Available seats: {availableSeats}");
 
-                int seatCount;
+                Console.WriteLine(
+                    $"Maximum seat count for this booking: {maxSeats}");
 
-                while (true)
-                {
-                    seatCount = InputHelper.ReadPositiveInt("New seat count: ");
+                string customerName =
+                    InputHelper.ReadUpdatedCustomerName(
+                        existingBooking.CustomerName);
 
-                    if (seatCount > maxSeats)
-                    {
-                        Console.WriteLine($"Maximum allowed seat count is {maxSeats}!");
-                        continue;
-                    }
+                int seatCount =
+                    InputHelper.ReadUpdatedSeatCount(
+                        existingBooking.SeatCount, maxSeats);
 
-                    break;
-                }
-
-                if (customerName == existingBooking.CustomerName && seatCount == existingBooking.SeatCount)
+                if (customerName == existingBooking.CustomerName &&
+                    seatCount == existingBooking.SeatCount)
                 {
                     Console.WriteLine("No changes detected!");
                     return;
                 }
 
-                decimal totalPrice = existingBooking.PriceAtBooking * seatCount;
+                decimal oldTotalPrice =
+    BookingPriceCalculator.CalculateTotalPrice(
+        existingBooking);
 
-                Console.WriteLine($"New total price: {totalPrice:F2} AZN");
+                decimal newTotalPrice =
+                    BookingPriceCalculator.CalculateUpdatedPrice(
+                        existingBooking,
+                        seatCount,
+                        tour.Price);
 
-                bool confirm = InputHelper.ReadConfirmation("Confirm update?");
+                Console.WriteLine(
+                    $"Previous total price: {oldTotalPrice:F2} AZN");
+
+                Console.WriteLine(
+                    $"Current tour price: {tour.Price:F2} AZN");
+
+                Console.WriteLine(
+                    $"New total price: {newTotalPrice:F2} AZN");
+
+                Console.WriteLine($"New customer: {customerName}");
+                Console.WriteLine($"New seat count: {seatCount}");
+
+                bool confirm = InputHelper.ReadConfirmation(
+                    "Confirm update?");
 
                 if (!confirm)
                 {
@@ -203,7 +232,7 @@ namespace TourReservationSystem.Controllers
 
                 Booking updatedBooking = new Booking
                 {
-                    Id = id,
+                    Id = existingBooking.Id,
                     CustomerName = customerName,
                     SeatCount = seatCount
                 };
@@ -211,7 +240,6 @@ namespace TourReservationSystem.Controllers
                 _bookingService.UpdateBooking(updatedBooking);
 
                 Console.WriteLine("Booking updated successfully!");
-
             }
             catch (KeyNotFoundException ex)
             {
@@ -239,14 +267,25 @@ namespace TourReservationSystem.Controllers
         {
             try
             {
-                Console.WriteLine("===DELETE BOOKING===");
-                int id = InputHelper.ReadPositiveInt("Enter booking ID: ");
+                Console.WriteLine("\n=== DELETE BOOKING ===");
 
-                var booking = _bookingService.GetBookingById(id);
+                var bookings = _bookingService.GetAllBookings();
 
-                DisplayBooking(booking);
+                if (bookings.Count == 0)
+                {
+                    Console.WriteLine("No bookings found!");
+                    return;
+                }
 
-                bool confirm = InputHelper.ReadConfirmation("Are you sure you want to delete this booking?");
+                DisplayBookings(bookings);
+
+                var booking = ReadExistingBooking();
+
+                Console.WriteLine(
+                    $"Selected customer: {booking.CustomerName}");
+
+                bool confirm = InputHelper.ReadConfirmation(
+                    "Are you sure you want to delete this booking?");
 
                 if (!confirm)
                 {
@@ -254,7 +293,7 @@ namespace TourReservationSystem.Controllers
                     return;
                 }
 
-                _bookingService.DeleteBooking(id);
+                _bookingService.DeleteBooking(booking.Id);
 
                 Console.WriteLine("Booking deleted successfully!");
             }
@@ -285,17 +324,17 @@ namespace TourReservationSystem.Controllers
             try
             {
                 Console.WriteLine("===CANCEL BOOKING===");
-                int bookingId = InputHelper.ReadPositiveInt("Enter booking ID: ");
+                var existingBooking = ReadExistingBooking();
 
-                var booking = _bookingService.GetBookingById(bookingId);
+                int id = existingBooking.Id;
 
-                if (booking.Status == BookingStatus.Cancelled)
+                if (existingBooking.Status == BookingStatus.Cancelled)
                 {
                     Console.WriteLine("Booking is already cancelled!");
                     return;
                 }
 
-                DisplayBooking(booking);
+                DisplayBooking(existingBooking);
 
                 bool confirm = InputHelper.ReadConfirmation("Are you sure you want to cancel this booking?");
 
@@ -305,7 +344,7 @@ namespace TourReservationSystem.Controllers
                     return;
                 }
 
-                _bookingService.CancelBooking(bookingId);
+                _bookingService.CancelBooking(id);
 
                 Console.WriteLine("Booking cancelled successfully!");
             }
@@ -335,11 +374,11 @@ namespace TourReservationSystem.Controllers
         {
             try
             {
-                int id = InputHelper.ReadPositiveInt("Enter booking ID: ");
+                var existingBooking = ReadExistingBooking();
 
-                var booking = _bookingService.GetBookingById(id);
+                int id = existingBooking.Id;
 
-                DisplayBooking(booking);
+                DisplayBooking(existingBooking);
             }
             catch (KeyNotFoundException ex)
             {
@@ -377,9 +416,32 @@ namespace TourReservationSystem.Controllers
         {
             try
             {
-                Console.WriteLine("===BOOKINGS BY TOUR===");
-                int tourId = InputHelper.ReadPositiveInt("Enter tour ID:");
-                var bookings =_bookingService.GetBookingsByTour(tourId);
+                Console.WriteLine("=== BOOKINGS BY TOUR ===");
+
+                var tours = _tourService.GetAllTours();
+
+                if (tours.Count == 0)
+                {
+                    Console.WriteLine("No tours found!");
+                    return;
+                }
+
+                foreach (var item in tours)
+                {
+                    Console.WriteLine(
+                        $"ID: {item.Id} | " +
+                        $"Name: {item.Name} | " +
+                        $"Destination: {item.Destination} | " +
+                        $"Date: {item.StartDate:dd.MM.yyyy} | " +
+                        $"Price: {item.Price:F2} AZN");
+                }
+
+                var tour = ReadExistingTour();
+
+                var bookings =
+                    _bookingService.GetBookingsByTour(tour.Id);
+
+                Console.WriteLine($"Selected tour: {tour.Name}");
 
                 DisplayBookings(bookings);
             }
@@ -493,33 +555,129 @@ namespace TourReservationSystem.Controllers
 
         private void DisplayBooking(Booking booking)
         {
-            decimal totalPrice = booking.PriceAtBooking * booking.SeatCount;
+            decimal totalPrice =
+                BookingPriceCalculator.CalculateTotalPrice(booking);
 
             Console.WriteLine("--------------------------------");
 
             Console.WriteLine($"Booking ID: {booking.Id}");
-            Console.WriteLine($"Customer: {booking.CustomerName}");
+
+            Console.WriteLine(
+                $"Customer: {booking.CustomerName}");
+
             Console.WriteLine($"Tour ID: {booking.TourId}");
 
             if (booking.Tour != null)
             {
                 Console.WriteLine($"Tour: {booking.Tour.Name}");
 
-                Console.WriteLine($"Destination: {booking.Tour.Destination}");
+                Console.WriteLine(
+                    $"Destination: {booking.Tour.Destination}");
 
-                Console.WriteLine($"Tour date: {booking.Tour.StartDate:dd.MM.yyyy}");
+                Console.WriteLine(
+                    $"Tour date: {booking.Tour.StartDate:dd.MM.yyyy}");
             }
 
-            Console.WriteLine($"Seat count: {booking.SeatCount}");
+            Console.WriteLine(
+                $"Seat count: {booking.SeatCount}");
 
-            Console.WriteLine($"Price per seat: {booking.PriceAtBooking:F2} AZN");
+            Console.WriteLine("Price details:");
+
+            foreach (var detail in booking.PriceDetails
+                .Where(p => !p.IsDeleted)
+                .OrderBy(p => p.Id))
+            {
+                decimal amount =
+                    detail.SeatCount * detail.UnitPrice;
+
+                Console.WriteLine(
+                    $"{detail.SeatCount} x {detail.UnitPrice:F2} AZN" +
+                    $" = {amount:F2} AZN");
+            }
 
             Console.WriteLine($"Total price: {totalPrice:F2} AZN");
+
             Console.WriteLine($"Status: {booking.Status}");
 
-            Console.WriteLine($"Booking date: {booking.CreatedAt:dd.MM.yyyy HH:mm}");
+            Console.WriteLine(
+                $"Booking date: {booking.CreatedAt:dd.MM.yyyy HH:mm}");
 
             Console.WriteLine("--------------------------------");
+        }
+
+        private Booking ReadExistingBooking()
+        {
+            while (true)
+            {
+                try
+                {
+                    string input = InputHelper.ReadString(
+                        "Enter booking ID (0 to cancel): ");
+
+                    if (input == "0")
+                        throw new OperationCanceledException();
+
+                    if (!int.TryParse(input, out int id) || id <= 0)
+                    {
+                        Console.WriteLine("Invalid booking ID!");
+                        continue;
+                    }
+
+                    return _bookingService.GetBookingById(id);
+                }
+                catch (KeyNotFoundException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+        private Tour ReadExistingTour()
+        {
+            while (true)
+            {
+                try
+                {
+                    string input = InputHelper.ReadString(
+                        "Enter tour ID (0 to cancel): ");
+
+                    if (input == "0")
+                        throw new OperationCanceledException();
+
+                    if (!int.TryParse(input, out int id) || id <= 0)
+                    {
+                        Console.WriteLine("Invalid tour ID!");
+                        continue;
+                    }
+
+                    return _tourService.GetTourById(id);
+                }
+                catch (KeyNotFoundException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        private string ReadBookingCustomerName()
+        {
+            string? fullName = _userService.CurrentUserFullName;
+
+            if (!string.IsNullOrWhiteSpace(fullName))
+            {
+                bool useRegisteredName = InputHelper.ReadConfirmation(
+                    $"Use your registered name ({fullName})?");
+
+                if (useRegisteredName)
+                {
+                    Console.WriteLine($"Customer name: {fullName}");
+                    return fullName;
+                }
+            }
+
+            return InputHelper.ReadCustomerName(
+                "Enter customer name: ");
         }
     }
 }

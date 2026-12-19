@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using TourReservationSystem.Application.Validators;
 using TourReservationSystem.Domain.Enums;
 
 namespace TourReservationSystem.Helpers
@@ -311,39 +312,397 @@ namespace TourReservationSystem.Helpers
             {
                 Console.Write(message);
 
-                StringBuilder password = new StringBuilder();
+                string? input = Console.ReadLine();
 
-                while (true)
+                if (input == null)
+                    throw new OperationCanceledException();
+
+                if (string.IsNullOrWhiteSpace(input))
                 {
-                    ConsoleKeyInfo key = Console.ReadKey(true);
-
-                    if (key.Key == ConsoleKey.Enter)
-                    {
-                        Console.WriteLine();
-                        break;
-                    }
-
-                    if (key.Key == ConsoleKey.Backspace)
-                    {
-                        if (password.Length > 0)
-                        {
-                            password.Length--;
-                            Console.Write("\b \b");
-                        }
-                    }
-                    else if (!char.IsControl(key.KeyChar))
-                    {
-                        password.Append(key.KeyChar);
-                        Console.Write("*");
-                    }
+                    Console.WriteLine("Password cannot be empty!");
+                    continue;
                 }
 
-                if (!string.IsNullOrWhiteSpace(password.ToString()))
-                    return password.ToString();
-
-                Console.WriteLine("Password cannot be empty!");
+                return input;
             }
         }
+
+        public static DateTime ReadTourDate(string message)
+        {
+            while (true)
+            {
+                try
+                {
+                    DateTime date = ReadDate(message);
+
+                    return TourValidator.ValidateStartDate(date);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static string ReadTourName(string message)
+        {
+            while (true)
+            {
+                try
+                {
+                    string name = ReadString(message);
+
+                    return TourValidator.ValidateTourName(name);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static string ReadDestination(string message)
+        {
+            while (true)
+            {
+                try
+                {
+                    string destination = ReadString(message);
+
+                    return TourValidator.ValidateDestination(destination);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+        public static decimal ReadTourPrice(string message)
+        {
+            while (true)
+            {
+                try
+                {
+                    decimal price = ReadPositiveDecimal(message);
+
+                    return TourValidator.ValidatePrice(price);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+        public static int ReadCapacity(string message, int minimumCapacity = 1)
+        {
+            while (true)
+            {
+                Console.Write(message);
+
+                string? input = Console.ReadLine();
+
+                if (input == null)
+                    throw new OperationCanceledException();
+
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    Console.WriteLine("Capacity cannot be empty!");
+                    continue;
+                }
+
+                input = input.Trim();
+
+                if (!input.All(c => c >= '0' && c <= '9'))
+                {
+                    Console.WriteLine("Capacity must contain only digits!");
+                    continue;
+                }
+
+                if (!int.TryParse(input, out int capacity))
+                {
+                    Console.WriteLine("Capacity is too large!");
+                    continue;
+                }
+
+                if (capacity <= 0)
+                {
+                    Console.WriteLine("Capacity must be greater than zero!");
+                    continue;
+                }
+
+                if (capacity < minimumCapacity)
+                {
+                    Console.WriteLine(
+                        $"Capacity cannot be less than {minimumCapacity}!");
+
+                    continue;
+                }
+
+                return capacity;
+            }
+        }
+
+        public static string ReadCustomerName(string message)
+        {
+            while (true)
+            {
+                try
+                {
+                    string customerName = ReadString(message);
+
+                    return BookingValidator
+                        .ValidateCustomerName(customerName);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+        public static int ReadSeatCount( string message, int maxSeats)
+        {
+            if (maxSeats <= 0)
+                throw new InvalidOperationException(
+                    "No available seats!");
+
+            while (true)
+            {
+                try
+                {
+                    int seatCount = ReadPositiveInt(message);
+
+                    BookingValidator.ValidateSeatCount(seatCount);
+
+                    if (seatCount > maxSeats)
+                    {
+                        Console.WriteLine(
+                            $"Maximum allowed seat count is {maxSeats}!");
+
+                        continue;
+                    }
+
+                    return seatCount;
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+
+        public static string ReadUpdatedTourName(string currentName)
+        {
+            while (true)
+            {
+                try
+                {
+                    string? input = ReadOptionalString(
+                        $"New tour name [{currentName}]: ");
+
+                    if (input == null)
+                        return currentName;
+
+                    return TourValidator.ValidateTourName(input);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static string ReadUpdatedDestination(string currentDestination)
+        {
+            while (true)
+            {
+                try
+                {
+                    string? input = ReadOptionalString(
+                        $"New destination [{currentDestination}]: ");
+
+                    if (input == null)
+                        return currentDestination;
+
+                    return TourValidator.ValidateDestination(input);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static DateTime ReadUpdatedTourDate(DateTime currentDate)
+        {
+            while (true)
+            {
+                try
+                {
+                    DateTime? input = ReadOptionalDate(
+                        $"New date [{currentDate:dd.MM.yyyy}]: ");
+
+                    if (!input.HasValue)
+                        return currentDate;
+
+                    return TourValidator.ValidateStartDate(input.Value);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static decimal ReadUpdatedPrice(decimal currentPrice)
+        {
+            while (true)
+            {
+                try
+                {
+                    decimal? input = ReadOptionalDecimal(
+                        $"New price [{currentPrice:F2}]: ");
+
+                    if (!input.HasValue)
+                        return currentPrice;
+
+                    return TourValidator.ValidatePrice(input.Value);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static int ReadUpdatedCapacity(int currentCapacity, int reservedSeats)
+        {
+            while (true)
+            {
+                Console.Write($"New capacity [{currentCapacity}]: ");
+
+                string? input = Console.ReadLine();
+
+                if (input == null)
+                    throw new OperationCanceledException();
+
+                if (string.IsNullOrWhiteSpace(input))
+                    return currentCapacity;
+
+                input = input.Trim();
+
+                if (!input.All(c => c >= '0' && c <= '9'))
+                {
+                    Console.WriteLine(
+                        "Capacity must contain only digits!");
+                    continue;
+                }
+
+                if (!int.TryParse(input, out int capacity))
+                {
+                    Console.WriteLine("Capacity is too large!");
+                    continue;
+                }
+
+                if (capacity <= 0)
+                {
+                    Console.WriteLine(
+                        "Capacity must be greater than zero!");
+                    continue;
+                }
+
+                if (capacity < reservedSeats)
+                {
+                    Console.WriteLine(
+                        $"Capacity cannot be less than {reservedSeats}!");
+                    continue;
+                }
+
+                return capacity;
+            }
+        }
+
+
+        public static string ReadUpdatedCustomerName(string currentName)
+        {
+            while (true)
+            {
+                try
+                {
+                    string? input = ReadOptionalString(
+                        $"New customer name [{currentName}]: ");
+
+                    if (input == null)
+                        return currentName;
+
+                    return BookingValidator.ValidateCustomerName(input);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+
+        public static int ReadUpdatedSeatCount(int currentSeatCount, int maxSeats)
+        {
+            while (true)
+            {
+                Console.Write($"New seat count [{currentSeatCount}]: ");
+
+                string? input = Console.ReadLine();
+
+                if (input == null)
+                    throw new OperationCanceledException();
+
+                if (string.IsNullOrWhiteSpace(input))
+                    return currentSeatCount;
+
+                input = input.Trim();
+
+                if (!input.All(c => c >= '0' && c <= '9'))
+                {
+                    Console.WriteLine(
+                        "Seat count must contain only digits!");
+                    continue;
+                }
+
+                if (!int.TryParse(input, out int seatCount))
+                {
+                    Console.WriteLine("Seat count is too large!");
+                    continue;
+                }
+
+                if (seatCount <= 0)
+                {
+                    Console.WriteLine(
+                        "Seat count must be greater than zero!");
+                    continue;
+                }
+
+                if (seatCount > maxSeats)
+                {
+                    Console.WriteLine(
+                        $"Maximum allowed seat count is {maxSeats}!");
+                    continue;
+                }
+
+                return seatCount;
+            }
+        }
+
+
 
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TourReservationSystem.Application.Interfaces.Repositories;
 using TourReservationSystem.Application.Interfaces.Services;
+using TourReservationSystem.Application.Validators;
 using TourReservationSystem.Domain.Entities;
 using TourReservationSystem.Domain.Enums;
 
@@ -21,7 +22,7 @@ namespace TourReservationSystem.Application.Services
 
         public void CreateTour(Tour tour)
         {
-            ValidateTour(tour);
+            TourValidator.ValidateTour(tour);
 
             if (_tourRepository.TourExists(tour.Name, tour.StartDate))
             {
@@ -55,13 +56,7 @@ namespace TourReservationSystem.Application.Services
             _tourRepository.DeleteWithBookings(tour);
         }
 
-        public List<Tour> FilterTours(
-    string? destination,
-    decimal? minPrice,
-    decimal? maxPrice,
-    DateTime? startDate,
-    DateTime? endDate,
-    bool? sortAscending)
+        public List<Tour> FilterTours( string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool? sortAscending)
         {
             if (string.IsNullOrWhiteSpace(destination))
             {
@@ -170,7 +165,7 @@ namespace TourReservationSystem.Application.Services
             if (existingTour.StartDate.Date < DateTime.Today)
                 throw new InvalidOperationException("Past tours cannot be updated!");
 
-            ValidateTour(tour);
+            TourValidator.ValidateTour(tour);
 
             if (_tourRepository.TourExists(
                 tour.Name, tour.StartDate, tour.Id))
@@ -203,56 +198,6 @@ namespace TourReservationSystem.Application.Services
 
 
 
-        private void ValidateTour(Tour tour)
-        {
-            ArgumentNullException.ThrowIfNull(tour);
 
-            if (string.IsNullOrWhiteSpace(tour.Name))
-                throw new ArgumentException(
-                    "Tour name cannot be empty!");
-
-            if (string.IsNullOrWhiteSpace(tour.Destination))
-                throw new ArgumentException(
-                    "Tour destination cannot be empty!");
-
-            tour.Name = tour.Name.Trim();
-            tour.Destination = tour.Destination.Trim();
-
-            if (tour.Name.Length > 100)
-                throw new ArgumentException(
-                    "Tour name cannot exceed 100 characters!");
-
-            if (tour.Destination.Length > 150)
-                throw new ArgumentException(
-                    "Destination cannot exceed 150 characters!");
-
-            if (!tour.Name.Any(char.IsLetter))
-                throw new ArgumentException(
-                    "Tour name must contain at least one letter!");
-
-            if (!tour.Destination.Any(char.IsLetter))
-                throw new ArgumentException(
-                    "Destination must contain at least one letter!");
-
-            if (tour.StartDate.Date < DateTime.Today)
-                throw new ArgumentException(
-                    "Tour date cannot be in the past!");
-
-            if (tour.Price <= 0)
-                throw new ArgumentException(
-                    "Tour price must be greater than zero!");
-
-            if (tour.Price > 9999999999999999.99m)
-                throw new ArgumentException(
-                    "Tour price is too large!");
-
-            if (tour.Price != decimal.Round(tour.Price, 2))
-                throw new ArgumentException(
-                    "Price can have at most 2 decimal places!");
-
-            if (tour.Capacity <= 0)
-                throw new ArgumentException(
-                    "Capacity must be greater than zero!");
-        }
     }
 }

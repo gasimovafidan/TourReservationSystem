@@ -41,7 +41,14 @@ namespace TourReservationSystem.Menus
                     case AuthMenuOption.Login:
                         if (_userController.Login())
                         {
-                            _mainMenu.Show();
+                            try
+                            {
+                                _mainMenu.Show();
+                            }
+                            finally
+                            {
+                                _userController.Logout();
+                            }
                         }
                         break;
 

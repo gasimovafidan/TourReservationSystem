@@ -14,6 +14,15 @@ namespace TourReservationSystem.Infrastructure.Repos
         {
         }
 
+
+        public override Booking? GetById(int id)
+        {
+            return _dbSet
+                .Include(b => b.Tour)
+                .Include(b => b.PriceDetails)
+                .FirstOrDefault(b => b.Id == id && !b.IsDeleted);
+        }
+
         public void CancelBooking(int bookingId)
         {
             var booking = GetById(bookingId);
@@ -38,6 +47,7 @@ namespace TourReservationSystem.Infrastructure.Repos
             IQueryable<Booking> query = _dbSet
                 .AsNoTracking()
                 .Include(b => b.Tour)
+                .Include(b => b.PriceDetails)
                 .Where(b => !b.IsDeleted);
 
             if (bookingStatus.HasValue)
@@ -77,6 +87,7 @@ namespace TourReservationSystem.Infrastructure.Repos
             return _dbSet
                 .AsNoTracking()
                 .Include(b => b.Tour)
+                .Include(b => b.PriceDetails)
                 .Where(b => !b.IsDeleted && b.TourId == tourId)
                 .ToList();
         }
@@ -92,6 +103,7 @@ namespace TourReservationSystem.Infrastructure.Repos
             return _dbSet
                 .AsNoTracking()
                 .Include(b => b.Tour)
+                .Include(b => b.PriceDetails)
                 .Where(b => !b.IsDeleted &&
                     b.CustomerName.Contains(customerName))
                 .ToList();

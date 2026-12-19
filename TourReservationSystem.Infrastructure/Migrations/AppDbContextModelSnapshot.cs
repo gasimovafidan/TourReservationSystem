@@ -59,6 +59,37 @@ namespace TourReservationSystem.Infrastructure.Migrations
                     b.ToTable("Bookings");
                 });
 
+            modelBuilder.Entity("TourReservationSystem.Domain.Entities.BookingPriceDetail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SeatCount")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingId");
+
+                    b.ToTable("BookingPriceDetails");
+                });
+
             modelBuilder.Entity("TourReservationSystem.Domain.Entities.Tour", b =>
                 {
                     b.Property<int>("Id")
@@ -135,6 +166,22 @@ namespace TourReservationSystem.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Tour");
+                });
+
+            modelBuilder.Entity("TourReservationSystem.Domain.Entities.BookingPriceDetail", b =>
+                {
+                    b.HasOne("TourReservationSystem.Domain.Entities.Booking", "Booking")
+                        .WithMany("PriceDetails")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+                });
+
+            modelBuilder.Entity("TourReservationSystem.Domain.Entities.Booking", b =>
+                {
+                    b.Navigation("PriceDetails");
                 });
 
             modelBuilder.Entity("TourReservationSystem.Domain.Entities.Tour", b =>

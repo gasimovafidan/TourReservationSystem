@@ -13,6 +13,8 @@ namespace TourReservationSystem.Domain.Entities
         public int TourId { get; set; }
         public Tour Tour { get; set; }
 
-        public decimal PriceAtBooking { get; set; }// qiymet deyisimi ucun
+        public decimal PriceAtBooking { get; set; }
+
+        public ICollection<BookingPriceDetail> PriceDetails { get; set; } = new List<BookingPriceDetail>();
     }
 }

@@ -21,7 +21,7 @@ IUserService userService = new UserService(userRepository);
 
 
 TourController tourController = new TourController(tourService);
-BookingController bookingController = new BookingController(bookingService, tourService);
+BookingController bookingController = new BookingController(bookingService, tourService, userService);
 UserController userController = new UserController(userService);
 
 

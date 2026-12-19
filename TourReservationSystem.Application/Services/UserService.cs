@@ -5,11 +5,13 @@ using System.Text;
 using TourReservationSystem.Application.Interfaces.Repositories;
 using TourReservationSystem.Application.Interfaces.Services;
 using TourReservationSystem.Domain.Entities;
+using TourReservationSystem.Application.Validators;
 
 namespace TourReservationSystem.Application.Services
 {
     public class UserService:IUserService
-    {
+    {    
+        public string? CurrentUserFullName { get; private set; }
         private readonly IUserRepository _userRepository;
         public UserService(IUserRepository userRepository)
         {
@@ -18,25 +20,23 @@ namespace TourReservationSystem.Application.Services
 
 
         public void Register(
-     string fullName,
-     string email,
-     string password,
-     string confirmPassword)
+            string fullName,
+            string email,
+            string password,
+            string confirmPassword)
         {
-            fullName = ValidateFullName(fullName);
+            fullName = UserValidator.ValidateFullName(fullName);
 
-            email = ValidateEmail(email);
+            email = UserValidator.ValidateEmail(email);
 
-            ValidatePassword(password);
+            UserValidator.ValidatePassword(password);
 
-            if (string.IsNullOrWhiteSpace(confirmPassword))
-                throw new ArgumentException("Confirm password cannot be empty!");
-
-            if (password != confirmPassword)
-                throw new ArgumentException("Passwords do not match!");
+            UserValidator.ValidateConfirmPassword(
+                password, confirmPassword);
 
             if (_userRepository.EmailExists(email))
-                throw new InvalidOperationException("Email already exists!");
+                throw new InvalidOperationException(
+                    "Email already exists!");
 
             User user = new User
             {
@@ -51,6 +51,8 @@ namespace TourReservationSystem.Application.Services
 
         public bool Login(string email, string password)
         {
+            CurrentUserFullName = null;
+
             if (string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(password))
                 return false;
@@ -65,88 +67,25 @@ namespace TourReservationSystem.Application.Services
             if (user == null)
                 return false;
 
-            return VerifyPassword(password, user.PasswordHash);
-        }
-        private string ValidateFullName(string fullName)
-        {
-            if (string.IsNullOrWhiteSpace(fullName))
-                throw new ArgumentException("Full name cannot be empty!");
+            if (!VerifyPassword(password, user.PasswordHash))
+                return false;
 
-            string[] parts = fullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            CurrentUserFullName = user.FullName;
 
-            if (parts.Length < 2)
-                throw new ArgumentException("Enter your first and last name!");
-
-            foreach (string part in parts)
-            {
-                if (!char.IsLetter(part[0]) ||
-                    !char.IsLetter(part[^1]))
-                    throw new ArgumentException("Name must start and end with a letter!");
-
-                for (int i = 0; i < part.Length; i++)
-                {
-                    char c = part[i];
-
-                    if (!char.IsLetter(c) && c != '-' && c != '\'')
-                        throw new ArgumentException("Invalid characters in full name!");
-
-                    if (i > 0 &&
-                        !char.IsLetter(c) &&
-                        !char.IsLetter(part[i - 1]))
-                        throw new ArgumentException("Invalid consecutive special characters!");
-                }
-            }
-
-            fullName = string.Join(" ", parts);
-
-            if (fullName.Length > 100)
-                throw new ArgumentException("Full name cannot exceed 100 characters!");
-
-            return fullName;
+            return true;
         }
 
-        private string ValidateEmail(string email)
+
+        public bool EmailExists(string email)
         {
-            if (string.IsNullOrWhiteSpace(email))
-                throw new ArgumentException("Email cannot be empty!");
+            email = UserValidator.ValidateEmail(email);
 
-            email = email.Trim();
-
-            if (email.Any(char.IsWhiteSpace))
-                throw new ArgumentException("Email cannot contain spaces!");
-
-            if (!email.Contains('@') || !email.Contains('.'))
-                throw new ArgumentException("Invalid email!");
-
-            if (email.Length > 254)
-                throw new ArgumentException("Email is too long!");
-
-            return email.ToLowerInvariant();
+            return _userRepository.EmailExists(email);
         }
 
-        private void ValidatePassword(string password)
+        public void Logout()
         {
-            if (string.IsNullOrWhiteSpace(password))
-                throw new ArgumentException("Password cannot be empty!");
-
-            if (password.Length < 8)
-                throw new ArgumentException("Password must contain at least 8 characters!");
-
-            if (password.Length > 128)
-                throw new ArgumentException("Password cannot exceed 128 characters!");
-
-            if (!password.Any(char.IsUpper))
-                throw new ArgumentException("Password must contain an uppercase letter!");
-
-            if (!password.Any(char.IsLower))
-                throw new ArgumentException("Password must contain a lowercase letter!");
-
-            if (!password.Any(char.IsDigit))
-                throw new ArgumentException("Password must contain a digit!");
-
-            if (!password.Any(c =>
-                char.IsPunctuation(c) || char.IsSymbol(c)))
-                throw new ArgumentException("Password must contain a special character!");
+            CurrentUserFullName = null;
         }
 
         private string HashPassword(string password)

@@ -5,6 +5,8 @@ using TourReservationSystem.Application.Interfaces.Repositories;
 using TourReservationSystem.Application.Interfaces.Services;
 using TourReservationSystem.Domain.Entities;
 using TourReservationSystem.Domain.Enums;
+using TourReservationSystem.Application.Helpers;
+using TourReservationSystem.Application.Validators;
 
 namespace TourReservationSystem.Application.Services
 {
@@ -21,9 +23,7 @@ namespace TourReservationSystem.Application.Services
 
         public void CancelBooking(int bookingId)
         {
-            if (bookingId <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(bookingId), "Invalid booking ID!");
+            BookingValidator.ValidateBookingId(bookingId);
 
             _bookingRepository.CancelBooking(bookingId);
         }
@@ -32,17 +32,11 @@ namespace TourReservationSystem.Application.Services
         {
             ArgumentNullException.ThrowIfNull(booking);
 
-            booking.CustomerName =
-                ValidateCustomerName(booking.CustomerName);
+            booking.CustomerName =BookingValidator.ValidateCustomerName(booking.CustomerName);
 
-            if (booking.TourId <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(booking.TourId), "Invalid tour ID!");
+            BookingValidator.ValidateTourId(booking.TourId);
 
-            if (booking.SeatCount <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(booking.SeatCount),
-                    "Seat count must be greater than zero!");
+            BookingValidator.ValidateSeatCount(booking.SeatCount);
 
             var tour = _tourRepository.GetById(booking.TourId);
 
@@ -68,11 +62,21 @@ namespace TourReservationSystem.Application.Services
             booking.IsDeleted = false;
             booking.PriceAtBooking = tour.Price;
 
+            booking.PriceDetails = new List<BookingPriceDetail>
+{
+    new BookingPriceDetail
+    {
+        SeatCount = booking.SeatCount,
+        UnitPrice = tour.Price
+    }
+};
+
             _bookingRepository.Add(booking);
         }
 
         public void DeleteBooking(int id)
         {
+            BookingValidator.ValidateBookingId(id);
             var booking = GetBookingById(id);
 
             _bookingRepository.Delete(booking);
@@ -119,14 +123,14 @@ namespace TourReservationSystem.Application.Services
         public Booking GetBookingById(int id)
         {
             if (id <= 0)
-            {
-                throw new Exception("Invalid booking ID!");
-            }
-            var booking= _bookingRepository.GetById(id);
-            if(booking == null)
-            {
-                throw new Exception("Booking not found!");
-            }
+                throw new ArgumentOutOfRangeException(
+                    nameof(id), "Invalid booking ID!");
+
+            var booking = _bookingRepository.GetById(id);
+
+            if (booking == null)
+                throw new KeyNotFoundException("Booking not found!");
+
             return booking;
         }
 
@@ -158,29 +162,27 @@ namespace TourReservationSystem.Application.Services
         {
             ArgumentNullException.ThrowIfNull(booking);
 
-            if (booking.Id <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(booking.Id), "Invalid booking ID!");
+            BookingValidator.ValidateBookingId(booking.Id);
 
             string customerName =
-                ValidateCustomerName(booking.CustomerName);
+                BookingValidator.ValidateCustomerName(
+                    booking.CustomerName);
 
-            if (booking.SeatCount <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(booking.SeatCount),
-                    "Seat count must be greater than zero!");
+            BookingValidator.ValidateSeatCount(booking.SeatCount);
 
             var existingBooking =
                 _bookingRepository.GetById(booking.Id);
 
             if (existingBooking == null)
-                throw new KeyNotFoundException("Booking not found!");
+                throw new KeyNotFoundException(
+                    "Booking not found!");
 
             if (existingBooking.Status == BookingStatus.Cancelled)
                 throw new InvalidOperationException(
                     "Cancelled booking cannot be updated!");
 
-            var tour = _tourRepository.GetById(existingBooking.TourId);
+            var tour = _tourRepository.GetById(
+                existingBooking.TourId);
 
             if (tour == null)
                 throw new KeyNotFoundException("Tour not found!");
@@ -190,14 +192,58 @@ namespace TourReservationSystem.Application.Services
                     "Cannot update a booking for a past tour!");
 
             int availableSeats =
-                _tourRepository.GetAvailableSeats(existingBooking.TourId);
+                _tourRepository.GetAvailableSeats(
+                    existingBooking.TourId);
 
-            int availableSeatsForUpdate =
+            int maxSeats =
                 availableSeats + existingBooking.SeatCount;
 
-            if (booking.SeatCount > availableSeatsForUpdate)
+            if (booking.SeatCount > maxSeats)
                 throw new InvalidOperationException(
-                    $"Maximum allowed seat count is {availableSeatsForUpdate}!");
+                    $"Maximum allowed seat count is {maxSeats}!");
+
+            BookingPriceCalculator.CalculateTotalPrice(existingBooking);
+
+            int difference =
+                booking.SeatCount - existingBooking.SeatCount;
+
+            if (difference > 0)
+            {
+                existingBooking.PriceDetails.Add(
+                    new BookingPriceDetail
+                    {
+                        SeatCount = difference,
+                        UnitPrice = tour.Price
+                    });
+            }
+            else if (difference < 0)
+            {
+                int seatsToRemove = -difference;
+
+                var details = existingBooking.PriceDetails
+                    .Where(p => !p.IsDeleted)
+                    .OrderByDescending(p => p.Id)
+                    .ToList();
+
+                foreach (var detail in details)
+                {
+                    if (seatsToRemove == 0)
+                        break;
+
+                    if (detail.SeatCount <= seatsToRemove)
+                    {
+                        seatsToRemove -= detail.SeatCount;
+
+                        detail.IsDeleted = true;
+                    }
+                    else
+                    {
+                        detail.SeatCount -= seatsToRemove;
+
+                        seatsToRemove = 0;
+                    }
+                }
+            }
 
             existingBooking.CustomerName = customerName;
             existingBooking.SeatCount = booking.SeatCount;
@@ -206,51 +252,5 @@ namespace TourReservationSystem.Application.Services
         }
 
 
-
-
-        private string ValidateCustomerName(string customerName)
-        {
-            if (string.IsNullOrWhiteSpace(customerName))
-                throw new ArgumentException(
-                    "Customer name cannot be empty!");
-
-            string[] parts = customerName.Trim()
-                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-            customerName = string.Join(" ", parts);
-
-            if (customerName.Length > 100)
-                throw new ArgumentException(
-                    "Customer name cannot exceed 100 characters!");
-
-            foreach (string part in parts)
-            {
-                if (!char.IsLetter(part[0]) ||
-                    !char.IsLetter(part[^1]))
-                {
-                    throw new ArgumentException(
-                        "Name must start and end with a letter!");
-                }
-
-                for (int i = 0; i < part.Length; i++)
-                {
-                    char c = part[i];
-
-                    if (!char.IsLetter(c) && c != '-' && c != '\'')
-                        throw new ArgumentException(
-                            "Invalid characters in customer name!");
-
-                    if (i > 0 &&
-                        !char.IsLetter(c) &&
-                        !char.IsLetter(part[i - 1]))
-                    {
-                        throw new ArgumentException(
-                            "Invalid consecutive special characters!");
-                    }
-                }
-            }
-
-            return customerName;
-        }
     }
 }

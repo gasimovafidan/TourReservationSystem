@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TourReservationSystem.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+adcb7214961f08507703e72a4e152797fd409bbd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+96a6182035d1ee4b023ea5d0771b6e3418ca63a8")]
 [assembly: System.Reflection.AssemblyProductAttribute("TourReservationSystem.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TourReservationSystem.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

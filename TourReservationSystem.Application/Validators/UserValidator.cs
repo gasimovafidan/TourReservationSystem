@@ -1,0 +1,135 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace TourReservationSystem.Application.Validators
+{
+    public static class UserValidator
+    {
+        public static string ValidateFullName(string fullName)
+        {
+            if (string.IsNullOrWhiteSpace(fullName))
+                throw new ArgumentException(
+                    "Full name cannot be empty!");
+
+            string[] parts = fullName.Trim()
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            if (parts.Length < 2)
+                throw new ArgumentException(
+                    "Enter your first and last name!");
+
+            foreach (string part in parts)
+            {
+                if (part.Length < 2)
+                    throw new ArgumentException(
+                        "Each name must contain at least 2 characters!");
+
+                if (!char.IsLetter(part[0]) ||
+                    !char.IsLetter(part[^1]))
+                {
+                    throw new ArgumentException(
+                        "Name must start and end with a letter!");
+                }
+
+                for (int i = 0; i < part.Length; i++)
+                {
+                    char c = part[i];
+
+                    if (!char.IsLetter(c) && c != '-' && c != '\'')
+                    {
+                        throw new ArgumentException(
+                            "Invalid characters in full name!");
+                    }
+
+                    if (i > 0 &&
+                        !char.IsLetter(c) &&
+                        !char.IsLetter(part[i - 1]))
+                    {
+                        throw new ArgumentException(
+                            "Invalid consecutive special characters!");
+                    }
+                }
+            }
+
+            fullName = string.Join(" ", parts);
+
+            if (fullName.Length > 100)
+                throw new ArgumentException(
+                    "Full name cannot exceed 100 characters!");
+
+            return fullName;
+        }
+
+        public static string ValidateEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                throw new ArgumentException(
+                    "Email cannot be empty!");
+
+            email = email.Trim();
+
+            if (email.Any(char.IsWhiteSpace))
+                throw new ArgumentException(
+                    "Email cannot contain spaces!");
+
+            if (!email.Contains('@') || !email.Contains('.'))
+                throw new ArgumentException(
+                    "Invalid email!");
+
+            if (email.Length > 254)
+                throw new ArgumentException(
+                    "Email is too long!");
+
+            return email.ToLowerInvariant();
+        }
+
+        public static void ValidatePassword(string password)
+        {
+            if (string.IsNullOrWhiteSpace(password))
+                throw new ArgumentException(
+                    "Password cannot be empty!");
+
+            if (password.Length < 8)
+                throw new ArgumentException(
+                    "Password must contain at least 8 characters!");
+
+            if (password.Length > 128)
+                throw new ArgumentException(
+                    "Password cannot exceed 128 characters!");
+
+            if (!password.Any(char.IsUpper))
+                throw new ArgumentException(
+                    "Password must contain an uppercase letter!");
+
+            if (!password.Any(char.IsLower))
+                throw new ArgumentException(
+                    "Password must contain a lowercase letter!");
+
+            if (!password.Any(char.IsDigit))
+                throw new ArgumentException(
+                    "Password must contain a digit!");
+
+            if (!password.Any(c =>
+                char.IsPunctuation(c) || char.IsSymbol(c)))
+            {
+                throw new ArgumentException(
+                    "Password must contain a special character!");
+            }
+        }
+
+        public static void ValidateConfirmPassword(
+            string password,
+            string confirmPassword)
+        {
+            if (string.IsNullOrWhiteSpace(confirmPassword))
+                throw new ArgumentException(
+                    "Confirm password cannot be empty!");
+
+            if (password != confirmPassword)
+                throw new ArgumentException(
+                    "Passwords do not match!");
+        }
+    }
+}

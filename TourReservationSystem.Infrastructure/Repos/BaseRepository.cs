@@ -41,9 +41,10 @@ namespace TourReservationSystem.Infrastructure.Repos
             return _dbSet.Where(x=>!x.IsDeleted).ToList();
         }
 
-        public T GetById(int id)
+        public virtual T? GetById(int id)
         {
-            return _dbSet.FirstOrDefault(x => x.Id == id && !x.IsDeleted);
+            return _dbSet.FirstOrDefault(
+                x => x.Id == id && !x.IsDeleted);
         }
 
         public void Update(T entity)
