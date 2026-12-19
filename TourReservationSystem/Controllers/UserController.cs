@@ -1,8 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using TourReservationSystem.Application.Interfaces.Services;
 using TourReservationSystem.Application.Validators;
+using TourReservationSystem.ConsoleApp.Helpers;
 using TourReservationSystem.Helpers;
 
 namespace TourReservationSystem.Controllers
@@ -10,6 +9,7 @@ namespace TourReservationSystem.Controllers
     public class UserController
     {
         private readonly IUserService _userService;
+
         public UserController(IUserService userService)
         {
             _userService = userService;
@@ -19,18 +19,13 @@ namespace TourReservationSystem.Controllers
         {
             try
             {
-                Console.WriteLine("=== REGISTER ===");
+                ConsoleHelper.Header("REGISTER");
 
                 string fullName = ReadFullName();
 
                 string email = ReadEmail();
 
-                Console.WriteLine("\nPassword requirements:");
-                Console.WriteLine("- Between 8 and 128 characters");
-                Console.WriteLine("- At least one uppercase letter");
-                Console.WriteLine("- At least one lowercase letter");
-                Console.WriteLine("- At least one digit");
-                Console.WriteLine("- At least one special character");
+                DisplayPasswordRequirements();
 
                 string password = ReadPassword();
 
@@ -42,23 +37,27 @@ namespace TourReservationSystem.Controllers
                     password,
                     confirmPassword);
 
-                Console.WriteLine("Registration successful!");
+                ConsoleHelper.Line();
+                ConsoleHelper.Success("Registration successful!");
+
+                ConsoleHelper.Info(
+                    "You can now log in to your account.");
             }
             catch (ArgumentException ex)
             {
-                Console.WriteLine(ex.Message);
+                ConsoleHelper.Error(ex.Message);
             }
             catch (InvalidOperationException ex)
             {
-                Console.WriteLine(ex.Message);
+                ConsoleHelper.Error(ex.Message);
             }
             catch (OperationCanceledException)
             {
-                Console.WriteLine("Operation cancelled.");
+                ConsoleHelper.Warning("Operation cancelled.");
             }
             catch (Exception)
             {
-                Console.WriteLine("Registration failed.");
+                ConsoleHelper.Error("Registration failed.");
             }
         }
 
@@ -66,7 +65,7 @@ namespace TourReservationSystem.Controllers
         {
             try
             {
-                Console.WriteLine("=== LOGIN ===");
+                ConsoleHelper.Header("LOGIN");
 
                 string email = ReadLoginEmail();
 
@@ -77,30 +76,42 @@ namespace TourReservationSystem.Controllers
 
                 if (!isSuccess)
                 {
-                    Console.WriteLine("Invalid email or password!");
+                    ConsoleHelper.Error(
+                        "Invalid email or password!");
+
                     return false;
                 }
 
-                Console.WriteLine("Login successful!");
+                ConsoleHelper.Line();
+
+                ConsoleHelper.Success("Login successful!");
+
+                ConsoleHelper.Info(
+                    $"Welcome, {_userService.CurrentUserFullName}!");
+
                 return true;
             }
             catch (ArgumentException ex)
             {
-                Console.WriteLine(ex.Message);
+                ConsoleHelper.Error(ex.Message);
                 return false;
             }
             catch (OperationCanceledException)
             {
-                Console.WriteLine("Operation cancelled.");
+                ConsoleHelper.Warning("Operation cancelled.");
                 return false;
             }
             catch (Exception)
             {
-                Console.WriteLine("Login failed.");
+                ConsoleHelper.Error("Login failed.");
                 return false;
             }
         }
 
+        public void Logout()
+        {
+            _userService.Logout();
+        }
 
         private string ReadFullName()
         {
@@ -115,7 +126,7 @@ namespace TourReservationSystem.Controllers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -133,7 +144,9 @@ namespace TourReservationSystem.Controllers
 
                     if (_userService.EmailExists(email))
                     {
-                        Console.WriteLine("Email already exists!");
+                        ConsoleHelper.Error(
+                            "Email already exists!");
+
                         continue;
                     }
 
@@ -141,7 +154,7 @@ namespace TourReservationSystem.Controllers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -161,7 +174,7 @@ namespace TourReservationSystem.Controllers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -182,7 +195,7 @@ namespace TourReservationSystem.Controllers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -200,14 +213,42 @@ namespace TourReservationSystem.Controllers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
 
-        public void Logout()
+        private void DisplayPasswordRequirements()
         {
-            _userService.Logout();
+            Console.WriteLine();
+
+            ConsoleHelper.Line();
+
+            ConsoleHelper.Info("   PASSWORD REQUIREMENTS");
+
+            ConsoleHelper.Line();
+
+            string[] requirements =
+            {
+                "Between 8 and 128 characters",
+                "At least one uppercase letter",
+                "At least one lowercase letter",
+                "At least one digit",
+                "At least one special character"
+            };
+
+            foreach (string requirement in requirements)
+            {
+                ConsoleHelper.WriteColor(
+                    "   ◆ ", ConsoleColor.Magenta);
+
+                ConsoleHelper.WriteLineColor(
+                    requirement, ConsoleColor.White);
+            }
+
+            ConsoleHelper.Line();
+
+            Console.WriteLine();
         }
     }
 }

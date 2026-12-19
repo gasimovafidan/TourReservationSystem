@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using TourReservationSystem.ConsoleApp.Helpers;
 using TourReservationSystem.Enums;
 using TourReservationSystem.Helpers;
 
@@ -11,19 +9,26 @@ namespace TourReservationSystem.Menus
         private readonly TourMenu _tourMenu;
         private readonly BookingMenu _bookingMenu;
 
-        public MainMenu(TourMenu tourMenu, BookingMenu bookingMenu)
+        public MainMenu(
+            TourMenu tourMenu,
+            BookingMenu bookingMenu)
         {
             _tourMenu = tourMenu;
             _bookingMenu = bookingMenu;
         }
+
         public void Show()
         {
             while (true)
             {
-                Console.WriteLine("===== MAIN MENU =====");
-                Console.WriteLine("1. Tour Management");
-                Console.WriteLine("2. Booking Management");
-                Console.WriteLine("0. Logout");
+                ConsoleHelper.Header("MAIN MENU");
+
+                ConsoleHelper.MenuItem("1", "Tour Management");
+                ConsoleHelper.MenuItem("2", "Booking Management");
+
+                ConsoleHelper.Line();
+
+                ConsoleHelper.BackItem("Logout");
 
                 MainMenuOption choice =
                     InputHelper.ReadMenuOption<MainMenuOption>();
@@ -39,7 +44,7 @@ namespace TourReservationSystem.Menus
                         break;
 
                     case MainMenuOption.Logout:
-                        Console.WriteLine("Logged out successfully!");
+                        ConsoleHelper.Success("Logged out successfully!");
                         return;
                 }
             }

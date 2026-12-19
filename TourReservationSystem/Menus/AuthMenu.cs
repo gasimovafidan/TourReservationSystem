@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TourReservationSystem.ConsoleApp.Helpers;
 using TourReservationSystem.Controllers;
 using TourReservationSystem.Enums;
 using TourReservationSystem.Helpers;
@@ -24,10 +25,14 @@ namespace TourReservationSystem.Menus
         {
             while (true)
             {
-                Console.WriteLine("===== TOUR RESERVATION SYSTEM =====");
-                Console.WriteLine("1. Register");
-                Console.WriteLine("2. Login");
-                Console.WriteLine("0. Exit");
+                ConsoleHelper.Header("TOUR RESERVATION SYSTEM");
+
+                ConsoleHelper.MenuItem("1", "Register");
+                ConsoleHelper.MenuItem("2", "Login");
+
+                ConsoleHelper.Line();
+
+                ConsoleHelper.BackItem("Exit");
 
                 AuthMenuOption choice =
                     InputHelper.ReadMenuOption<AuthMenuOption>();
@@ -39,6 +44,7 @@ namespace TourReservationSystem.Menus
                         break;
 
                     case AuthMenuOption.Login:
+
                         if (_userController.Login())
                         {
                             try
@@ -50,10 +56,11 @@ namespace TourReservationSystem.Menus
                                 _userController.Logout();
                             }
                         }
+
                         break;
 
                     case AuthMenuOption.Exit:
-                        Console.WriteLine("Goodbye!");
+                        ConsoleHelper.Info("Thank you for using our system!");
                         return;
                 }
             }

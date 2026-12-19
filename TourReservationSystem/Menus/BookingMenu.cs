@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TourReservationSystem.ConsoleApp.Helpers;
 using TourReservationSystem.Controllers;
 using TourReservationSystem.Enums;
 using TourReservationSystem.Helpers;
@@ -19,17 +20,27 @@ namespace TourReservationSystem.Menus
         {
             while (true)
             {
-                Console.WriteLine("===== BOOKING MANAGEMENT =====");
-                Console.WriteLine("1. Create Booking");
-                Console.WriteLine("2. Update Booking");
-                Console.WriteLine("3. Delete Booking");
-                Console.WriteLine("4. Cancel Booking");
-                Console.WriteLine("5. Get All Bookings");
-                Console.WriteLine("6. Get Booking By ID");
-                Console.WriteLine("7. Get Bookings By Tour");
-                Console.WriteLine("8. Search Bookings");
-                Console.WriteLine("9. Filter Bookings");
-                Console.WriteLine("0. Back");
+                ConsoleHelper.Header("BOOKING MANAGEMENT");
+
+                ConsoleHelper.MenuItem("1", "Create Booking");
+                ConsoleHelper.MenuItem("2", "Update Booking");
+                ConsoleHelper.MenuItem("3", "Delete Booking");
+                ConsoleHelper.MenuItem("4", "Cancel Booking");
+
+                ConsoleHelper.Line();
+
+                ConsoleHelper.MenuItem("5", "Get All Bookings");
+                ConsoleHelper.MenuItem("6", "Get Booking By ID");
+                ConsoleHelper.MenuItem("7", "Get Bookings By Tour");
+
+                ConsoleHelper.Line();
+
+                ConsoleHelper.MenuItem("8", "Search Bookings");
+                ConsoleHelper.MenuItem("9", "Filter Bookings");
+
+                ConsoleHelper.Line();
+
+                ConsoleHelper.BackItem("Back");
 
                 BookingMenuOption choice =
                     InputHelper.ReadMenuOption<BookingMenuOption>();

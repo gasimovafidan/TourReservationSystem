@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using TourReservationSystem.Application.Validators;
+using TourReservationSystem.ConsoleApp.Helpers;
 using TourReservationSystem.Domain.Enums;
 
 namespace TourReservationSystem.Helpers
@@ -13,7 +14,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write("Select an option: ");
+                ConsoleHelper.Input("Select an option: ");
 
                 string? input = Console.ReadLine();
 
@@ -26,14 +27,14 @@ namespace TourReservationSystem.Helpers
                     return (T)Enum.ToObject(typeof(T), choice);
                 }
 
-                Console.WriteLine("Invalid selection! Try again.");
+                ConsoleHelper.Error("Invalid selection! Try again.");
             }
         }
         public static string ReadString(string message)
         {
             while(true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
                 string? input= Console.ReadLine();
 
                 if(input == null)
@@ -44,7 +45,7 @@ namespace TourReservationSystem.Helpers
                 {
                     return input.Trim();
                 }
-                Console.WriteLine("Input cannot be empty!");
+                ConsoleHelper.Error("Input cannot be empty!");
             }
         }
 
@@ -53,7 +54,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
                 string? input = Console.ReadLine();
 
                 if (input == null)
@@ -68,7 +69,7 @@ namespace TourReservationSystem.Helpers
 
                 }
 
-                Console.WriteLine("Enter a positive integer!");
+                ConsoleHelper.Error("Enter a positive integer!");
             }
         }
 
@@ -76,7 +77,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
                 string? input = Console.ReadLine();
 
                 if (input == null)
@@ -98,7 +99,7 @@ namespace TourReservationSystem.Helpers
                     return result;
                 }
 
-                Console.WriteLine("Enter a valid positive price!");
+                ConsoleHelper.Error("Enter a valid positive price!");
             }
         }
 
@@ -106,7 +107,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
                 string? input = Console.ReadLine();
 
                 if (input == null)
@@ -125,7 +126,7 @@ namespace TourReservationSystem.Helpers
                     return date;
                 }
 
-                Console.WriteLine(
+                ConsoleHelper.Error(
                     "Invalid date! Use dd.MM.yyyy format.");
             }
         }
@@ -134,7 +135,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message + " (y/n): ");
+                ConsoleHelper.Input(message + " (y/n): ");
                 string? input = Console.ReadLine();
 
                 if (input == null)
@@ -153,15 +154,15 @@ namespace TourReservationSystem.Helpers
                 {
                     return false;
                 }
-                    
 
-                Console.WriteLine("Enter y or n!");
+
+                ConsoleHelper.Error("Enter y or n!");
             }
         }
 
         public static string? ReadOptionalString(string message)
         {
-            Console.Write(message);
+            ConsoleHelper.Input(message);
 
             string? input = Console.ReadLine();
 
@@ -179,7 +180,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
 
                 string? input = Console.ReadLine();
 
@@ -203,7 +204,7 @@ namespace TourReservationSystem.Helpers
                     return result;
                 }
 
-                Console.WriteLine("Enter a valid non-negative price!");
+                ConsoleHelper.Error("Enter a valid non-negative price!");
             }
         }
 
@@ -213,7 +214,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
 
                 string? input = Console.ReadLine();
 
@@ -233,7 +234,7 @@ namespace TourReservationSystem.Helpers
                     return date;
                 }
 
-                Console.WriteLine("Invalid date! Use dd.MM.yyyy format.");
+                ConsoleHelper.Error("Invalid date! Use dd.MM.yyyy format.");
             }
         }
 
@@ -241,19 +242,16 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.WriteLine("1. Ascending");
-                Console.WriteLine("2. Descending");
-                Console.WriteLine("Enter. Skip sorting");
+                ConsoleHelper.MenuItem("1", "Ascending");
+                ConsoleHelper.MenuItem("2", "Descending");
+                ConsoleHelper.Info("[Enter] Skip sorting");
 
-                Console.Write("Select sorting: ");
+                ConsoleHelper.Input("Select sorting: ");
 
                 string? input = Console.ReadLine();
 
                 if (input == null)
                     throw new OperationCanceledException();
-
-                if (string.IsNullOrWhiteSpace(input))
-                    return null;
 
                 switch (input.Trim())
                 {
@@ -263,8 +261,11 @@ namespace TourReservationSystem.Helpers
                     case "2":
                         return false;
 
+                    case "":
+                        return null;
+
                     default:
-                        Console.WriteLine("Invalid selection!");
+                        ConsoleHelper.Error("Invalid selection! Try again.");
                         break;
                 }
             }
@@ -276,11 +277,11 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.WriteLine("1. Active");
-                Console.WriteLine("2. Cancelled");
-                Console.WriteLine("Enter. All statuses");
+                ConsoleHelper.MenuItem("1", "Active");
+                ConsoleHelper.MenuItem("2", "Cancelled");
+                ConsoleHelper.Info("[Enter] All statuses");
 
-                Console.Write("Select booking status: ");
+                ConsoleHelper.Input("Select booking status: ");
 
                 string? input = Console.ReadLine();
 
@@ -299,7 +300,7 @@ namespace TourReservationSystem.Helpers
                         return null;
 
                     default:
-                        Console.WriteLine("Invalid selection! Try again.");
+                        ConsoleHelper.Error("Invalid selection! Try again.");
                         break;
                 }
             }
@@ -310,7 +311,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
 
                 string? input = Console.ReadLine();
 
@@ -319,7 +320,7 @@ namespace TourReservationSystem.Helpers
 
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    Console.WriteLine("Password cannot be empty!");
+                    ConsoleHelper.Error("Password cannot be empty!");
                     continue;
                 }
 
@@ -339,7 +340,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -357,7 +358,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -375,7 +376,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -392,7 +393,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -401,7 +402,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write(message);
+                ConsoleHelper.Input(message);
 
                 string? input = Console.ReadLine();
 
@@ -410,7 +411,7 @@ namespace TourReservationSystem.Helpers
 
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    Console.WriteLine("Capacity cannot be empty!");
+                    ConsoleHelper.Error("Capacity cannot be empty!");
                     continue;
                 }
 
@@ -418,25 +419,25 @@ namespace TourReservationSystem.Helpers
 
                 if (!input.All(c => c >= '0' && c <= '9'))
                 {
-                    Console.WriteLine("Capacity must contain only digits!");
+                    ConsoleHelper.Error("Capacity must contain only digits!");
                     continue;
                 }
 
                 if (!int.TryParse(input, out int capacity))
                 {
-                    Console.WriteLine("Capacity is too large!");
+                    ConsoleHelper.Error("Capacity is too large!");
                     continue;
                 }
 
                 if (capacity <= 0)
                 {
-                    Console.WriteLine("Capacity must be greater than zero!");
+                    ConsoleHelper.Error("Capacity must be greater than zero!");
                     continue;
                 }
 
                 if (capacity < minimumCapacity)
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         $"Capacity cannot be less than {minimumCapacity}!");
 
                     continue;
@@ -459,12 +460,12 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
 
-        public static int ReadSeatCount( string message, int maxSeats)
+        public static int ReadSeatCount(string message, int maxSeats)
         {
             if (maxSeats <= 0)
                 throw new InvalidOperationException(
@@ -480,7 +481,7 @@ namespace TourReservationSystem.Helpers
 
                     if (seatCount > maxSeats)
                     {
-                        Console.WriteLine(
+                        ConsoleHelper.Error(
                             $"Maximum allowed seat count is {maxSeats}!");
 
                         continue;
@@ -490,7 +491,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -513,7 +514,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -535,7 +536,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -557,7 +558,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -579,7 +580,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -589,7 +590,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write($"New capacity [{currentCapacity}]: ");
+                ConsoleHelper.Input($"New capacity [{currentCapacity}]: ");
 
                 string? input = Console.ReadLine();
 
@@ -603,27 +604,27 @@ namespace TourReservationSystem.Helpers
 
                 if (!input.All(c => c >= '0' && c <= '9'))
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         "Capacity must contain only digits!");
                     continue;
                 }
 
                 if (!int.TryParse(input, out int capacity))
                 {
-                    Console.WriteLine("Capacity is too large!");
+                    ConsoleHelper.Error("Capacity is too large!");
                     continue;
                 }
 
                 if (capacity <= 0)
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         "Capacity must be greater than zero!");
                     continue;
                 }
 
                 if (capacity < reservedSeats)
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         $"Capacity cannot be less than {reservedSeats}!");
                     continue;
                 }
@@ -649,7 +650,7 @@ namespace TourReservationSystem.Helpers
                 }
                 catch (ArgumentException ex)
                 {
-                    Console.WriteLine(ex.Message);
+                    ConsoleHelper.Error(ex.Message);
                 }
             }
         }
@@ -659,7 +660,7 @@ namespace TourReservationSystem.Helpers
         {
             while (true)
             {
-                Console.Write($"New seat count [{currentSeatCount}]: ");
+                ConsoleHelper.Input($"New seat count [{currentSeatCount}]: ");
 
                 string? input = Console.ReadLine();
 
@@ -673,27 +674,27 @@ namespace TourReservationSystem.Helpers
 
                 if (!input.All(c => c >= '0' && c <= '9'))
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         "Seat count must contain only digits!");
                     continue;
                 }
 
                 if (!int.TryParse(input, out int seatCount))
                 {
-                    Console.WriteLine("Seat count is too large!");
+                    ConsoleHelper.Error("Seat count is too large!");
                     continue;
                 }
 
                 if (seatCount <= 0)
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         "Seat count must be greater than zero!");
                     continue;
                 }
 
                 if (seatCount > maxSeats)
                 {
-                    Console.WriteLine(
+                    ConsoleHelper.Error(
                         $"Maximum allowed seat count is {maxSeats}!");
                     continue;
                 }
